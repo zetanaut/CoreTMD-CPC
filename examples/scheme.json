@@ -1,0 +1,6 @@
+{
+  "x_bounds": [2, 4],
+  "y_bounds": [0, 1],
+  "step": "1/10",
+  "observation": "18/5"
+}

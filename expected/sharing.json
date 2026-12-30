@@ -1,0 +1,16 @@
+{
+  "minimum_error": "1/2",
+  "obstruction": [
+    "u",
+    "d"
+  ],
+  "optimum": [
+    "3/2",
+    "3/2"
+  ],
+  "witness": "3/2",
+  "residuals": {
+    "u": "1/2",
+    "d": "-1/2"
+  }
+}

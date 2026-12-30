@@ -1,0 +1,31 @@
+\begin{tikzpicture}[ctfig]
+\ctframe{71}
+\draw[ctline] (86,3)--(86,69);
+\node[cthead] at (1,66.6) {The universal map for a route $a:P\to Q$};
+\node[cthead] at (92,66.6) {Balance for an authorized $g:P\to Q$};
+\node[ctnode] (sp) at (7,48) {$S_P$};
+\node[ctnode] (ep) at (39,48) {$E(P)$};
+\node[ctnode] (dp) at (73,48) {$D^+(P)$};
+\node[ctnode] (sq) at (7,29) {$S_Q$};
+\node[ctnode] (eq) at (39,29) {$E(Q)$};
+\node[ctnode] (dq) at (73,29) {$D^+(Q)$};
+\draw[ctonto] (sp)--node[above] {$e_P$} (ep);
+\draw[ctonto] (sq)--node[below] {$e_Q$} (eq);
+\draw[cttry] (ep)--node[above,text=ctrust] {$\exists!\,\rho_P$} (dp);
+\draw[cttry] (eq)--node[below,text=ctrust] {$\exists!\,\rho_Q$} (dq);
+\draw[ctonto] (sp.north) to[out=22,in=158] node[above] {$r_P$} (dp.north);
+\draw[ctonto] (sq.south) to[out=-22,in=-158] node[below] {$r_Q$} (dq.south);
+\draw[ctedge] (sp)--node[right] {$S(a)$} (sq);
+\draw[ctedge] (ep)--node[left] {$E(a)$} (eq);
+\draw[ctedge] (dp)--node[left] {$D^+(a)$} (dq);
+\node[ctnode] (hp) at (109,50) {$H(Q)\times S_P$};
+\node[ctnode] (hq) at (158,50) {$H(Q)\times S_Q$};
+\node[ctnode] (gp) at (109,27) {$H(P)\times S_P$};
+\node[ctnode] (y) at (158,27) {$Y$};
+\draw[ctedge] (hp)--node[above] {$1\times S(g)$} (hq);
+\draw[ctedge] (hp)--node[right] {$H(g)\times 1$} (gp);
+\draw[ctedge] (hq)--node[left] {$\Phi_Q$} (y);
+\draw[ctedge] (gp)--node[below] {$\Phi_P$} (y);
+\node[cttext] at (41,6.6) {The record factors through $E$ via $\rho_P e_P=r_P$.\\$D^+(a)\,\rho_P=\rho_Q\,E(a)$};
+\node[cttext] at (134,6.6) {The partner pulls back along $g$.\\$\Phi_P(H(g)h,s)=\Phi_Q(h,S(g)s)$};
+\end{tikzpicture}

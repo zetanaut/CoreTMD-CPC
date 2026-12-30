@@ -1,0 +1,43 @@
+\documentclass[final,5p,twocolumn]{elsarticle}
+\journal{Computer Physics Communications}
+\bibliographystyle{elsarticle-num}
+\biboptions{sort&compress}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage{microtype,xurl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\input{source/styles}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\@ifclassloaded{elsarticle}{\newcommand{\appref}[1]{\ref{#1}}}{\newcommand{\appref}[1]{Appendix~\ref{#1}}}
+\makeatother
+\hypersetup{pdftitle={The Core TMD and the Typed TMD - A mathematical and computational framework for hadronic phenomenology},pdfauthor={Dustin Keller}}
+
+% ---------------------------------------------------------------- theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+% ---------------------------------------------------------------- notation
+\newcommand{\R}{\mathbb R}
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\GeV}{\,\mathrm{GeV}}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.7}
+\renewcommand{\dblfloatpagefraction}{0.7}
+\definecolor{physics}{RGB}{26,65,99}
+\definecolor{reverse}{RGB}{151,64,24}

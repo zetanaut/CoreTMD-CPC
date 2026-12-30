@@ -1,0 +1,28 @@
+\begin{tikzpicture}[ctfig]
+\ctframe{68}
+\node[cthead] at (1,64.3) {One joint assignment};
+\node[cthead] at (58,64.3) {Separate operations};
+\node[cthead] at (126,64.3) {Common lepton bin};
+\draw[ctline] (1,60.9)--(48,60.9) (58,60.9)--(115,60.9) (126,60.9)--(175,60.9);
+\node[ctbox,minimum width=25mm] (f) at (13.5,32.3) {Joint state $s$\\with PDF $f_m$};
+\node[ctbox,minimum width=32mm] (b) at (52,47.8) {Quark matching\\$B=C\otimes f_m$};
+\node[ctbox,minimum width=32mm] (w) at (94,47.8) {SIDIS product\\$H_{\rm S}\sum_i e_i^2 F_i D_i$};
+\node[ctbox,minimum width=32mm] (d) at (94,17.3) {Inclusive DIS\\$C_{\rm DIS}\otimes f_m$};
+\node[ctend,minimum width=21mm] (n) at (132,47.8) {Hadron\\yield $N_k$};
+\node[ctend,minimum width=21mm] (l) at (132,17.3) {Lepton\\yield $L_k$};
+\node[ctend,minimum width=23.5mm,minimum height=15mm] (m) at (161,32.3) {Ratio\\$M_k=N_k/L_k$};
+\draw[ctedge,rounded corners=1mm] (f.east)--(31,32.3)--(31,47.8)--(b);
+\draw[ctedge,rounded corners=1mm] (31,32.3)--(31,17.3)--node[cttext,below] {same $f_m$} (d);
+\node[ctmark,fill=ctblue] at (31,32.3) {};
+\draw[ctedge] (b)--(w);
+\draw[ctedge] (w)--(n);
+\draw[ctedge] (d)--(l);
+\draw[ctedge,rounded corners=1mm] (n)-|(m.north);
+\draw[ctedge,rounded corners=1mm] (l)-|(m.south);
+\node[cttext,anchor=west,align=left] at (69,32.3) {Full leg $F_i=U_i B_i G_i$\\and pion partner $D_i$};
+\draw[ctedge,rounded corners=.7mm] (31,32.3)--node[above,cttext] {same assignment} (63,32.3)--(63,26.5)--(106,26.5)--(106,41.7);
+\node[cttext,rotate=90,fill=white] at (116,32.3) {Bin response};
+\draw[ctguide] (116,55)--(116,50.3) (116,14.9)--(116,10.1);
+\draw[cttry,rounded corners=.9mm] (m.east)--(175.4,32.3)--(175.4,3.8)--(13.5,3.8)--(f.south);
+\node[cttext,fill=white,text=ctrust] at (91,3.8) {Pull the condition $M_k\in I$ back to the complete assignment};
+\end{tikzpicture}

@@ -1,0 +1,188 @@
+{
+  "moment_2": "0",
+  "moment_4": "1",
+  "rectangle": [
+    "2",
+    "4",
+    "0",
+    "1"
+  ],
+  "step": "1/10",
+  "transported": {
+    "left_coverage": "all source grid nodes",
+    "right_coverage": "all target grid nodes",
+    "distinct": [
+      231,
+      231
+    ],
+    "pairs_checked": 231,
+    "support": "verified",
+    "response": "verified",
+    "absent_on_right": {
+      "count": 0,
+      "example": null
+    },
+    "absent_on_left": {
+      "count": 0,
+      "example": null
+    },
+    "response_conflicts": {
+      "count": 0,
+      "example": null
+    }
+  },
+  "reset": {
+    "left_coverage": "all source grid nodes",
+    "right_coverage": "all target grid nodes",
+    "distinct": [
+      231,
+      231
+    ],
+    "pairs_checked": 286,
+    "support": "refuted",
+    "response": "verified",
+    "absent_on_right": {
+      "count": 55,
+      "example": {
+        "left": [
+          "31/10",
+          "1"
+        ],
+        "right": [
+          "41/10",
+          "1"
+        ],
+        "left_ids": [
+          "131"
+        ],
+        "right_ids": []
+      }
+    },
+    "absent_on_left": {
+      "count": 55,
+      "example": {
+        "left": [
+          "19/10",
+          "1/10"
+        ],
+        "right": [
+          "2",
+          "1/10"
+        ],
+        "left_ids": [],
+        "right_ids": [
+          "1"
+        ]
+      }
+    },
+    "response_conflicts": {
+      "count": 0,
+      "example": null
+    }
+  },
+  "stale_coefficient": {
+    "left_coverage": "all source grid nodes",
+    "right_coverage": "all target grid nodes",
+    "distinct": [
+      231,
+      231
+    ],
+    "pairs_checked": 231,
+    "support": "verified",
+    "response": "refuted",
+    "absent_on_right": {
+      "count": 0,
+      "example": null
+    },
+    "absent_on_left": {
+      "count": 0,
+      "example": null
+    },
+    "response_conflicts": {
+      "count": 210,
+      "example": {
+        "left": [
+          "2",
+          "1/10"
+        ],
+        "right": [
+          "21/10",
+          "1/10"
+        ],
+        "left_ids": [
+          "1"
+        ],
+        "right_ids": [
+          "1"
+        ],
+        "observed_left": "2",
+        "observed_right": "21/10"
+      }
+    }
+  },
+  "slice": {
+    "response": "18/5",
+    "transported": [
+      "0",
+      "1"
+    ],
+    "reset": [
+      "0",
+      "2/5"
+    ]
+  },
+  "boundary": [
+    [
+      "1",
+      null,
+      [
+        "1",
+        "1"
+      ]
+    ],
+    [
+      "2",
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    [
+      "3",
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    [
+      "18/5",
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "2/5"
+      ]
+    ],
+    [
+      "4",
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ]
+  ]
+}

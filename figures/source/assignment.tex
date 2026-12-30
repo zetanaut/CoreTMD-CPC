@@ -1,0 +1,22 @@
+\begin{tikzpicture}[ctfig]
+\ctframe{65}
+\node[cthead] at (1,61) {Typed TMD};
+\node[cthead] at (76,61) {Values of the Core TMD};
+\draw[ctline] (1,57.5)--(63,57.5) (76,57.5)--(175,57.5);
+\node[ctbox,minimum width=22mm] (th) at (12,46) {Parameters\\$\theta\in\Theta_P$};
+\node[ctbox,minimum width=26mm] (a) at (50,46) {Joint state\\$s\in A_P$};
+\node[ctend,minimum width=35mm] (r) at (94,46) {Component record\\$r_P(s)\in D^+(P)$};
+\node[ctend,minimum width=40mm] (p) at (155,46) {Selected value\\$p_Q(S(a)s)$};
+\draw[ctedge] (th)--node[above] {$h_P$} (a);
+\draw[ctedge] (a)--node[above] {$r_P$} (r);
+\draw[ctedge] (r)--node[above] {$\mathrm{ev}_a$} (p);
+\node[cttext,anchor=east] at (174.5,35.4) {One coordinate for each allowed calculation $a:P\to Q$};
+\node[ctbox,minimum width=35mm] (y) at (94,17) {Fitted prediction\\$y=O_P(s)$};
+\node[ctend,minimum width=40mm] (v) at (155,17) {Requested target\\$v=J_P(s)$};
+\draw[ctedge,rounded corners=1mm] (a.south) -- (50,17) --node[above] {$O_P$} (y);
+\draw[ctedge,rounded corners=1mm] (50,17) --(50,2.8) --node[above] {$J_P$} (155,2.8)--(v.south);
+\node[ctmark,fill=ctblue] at (50,17) {};
+\draw[cttry] (y)--node[above,text=ctrust] {$j$}node[below,cttext,text=ctrust] {if it exists} (v);
+\node[anchor=west,align=left,inner sep=0pt,text=ctgray] at (1,19)
+  {One assignment\\includes the partners,\\shared inputs and\\nuisance parameters.};
+\end{tikzpicture}

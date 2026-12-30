@@ -1,0 +1,37 @@
+# CoreTMD
+
+CoreTMD is a Python library for comparing extractions of transverse-momentum-dependent parton distributions and fragmentation functions (TMDs). It accompanies *The Core TMD and the Typed TMD* by Dustin Keller.
+
+Two fits can agree on every measured bin and still give different predictions when you use one fitted function in a new reaction. CoreTMD lets you trace the difference to a choice of inputs, a restriction on the fit, or information the measurements leave undetermined.
+
+## Try a change of convention
+
+Run this example from the top of the repository with Python 3.9 or later. It works offline without installation. The [first run guide](guides/first-run/README.md) also shows how to import the library into an existing analysis.
+
+```sh
+python3 -BS -m walkthroughs transport
+```
+
+Suppose a fit uses two parameters *x* and *y*, and predicts *x*. In the new coordinates *u = x + y* and *v = y*, the prediction is *u − v*. The point (4, 1) moves to (5, 1). Keeping the old upper limit of 4 now excludes that point, even though the prediction there is still 4.
+
+Look at the two columns in the output. **Support** tells you whether the two fits allow the same states after conversion. **Response** tells you whether corresponding states give the same prediction. Copying the old limit fails the first test. Keeping the old coefficient fails the second.
+
+[Work through the example](guides/transport/README.md) or [try your own fit replicas](guides/replicas/README.md).
+
+## From a TMD to a prediction
+
+The **Core TMD** describes an operator component through its relations to other QCD quantities. The **Typed TMD** specifies how an analysis realizes it, including the accuracy, compatible inputs, fit restrictions and inference procedure.
+
+The [worked examples](guides/README.md) start with a single component and move on to Drell–Yan, semi-inclusive deep inelastic scattering, annihilation and spin asymmetries. You specify the physical relations and their domain. The [Python library](coretmd/README.md) checks finite constructions and solves affine comparisons exactly.
+
+## Reproduce the paper
+
+The [supplements](supplements/README.md) cover the E605 derivations and the numerical calculations. Open `supplements/index.html` in a browser after downloading the repository. For a specific result, [find the corresponding theorem, table or figure](guides/paper/README.md).
+
+```sh
+python3 -BS tools/check.py --full
+```
+
+This runs the tests and examples and recomputes the reported comparisons from the supplied inputs. [Repeating the fits](origins/README.md) is optional.
+
+For citations, see [CoreTMD](CITATION.cff) and the [sources of the experimental data](DATA.md).

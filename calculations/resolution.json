@@ -1,0 +1,73 @@
+{
+  "charge_degeneracy": {
+    "shared": [
+      "1",
+      "1",
+      "1",
+      "18",
+      "22",
+      "18",
+      "22"
+    ],
+    "q": [
+      "1",
+      "25/24"
+    ]
+  },
+  "grids": [
+    {
+      "per_family": 64,
+      "five": {
+        "keys": 64,
+        "pooled_error": "1/24",
+        "separate_error": "0"
+      },
+      "scale": {
+        "keys": 128,
+        "pooled_error": "0",
+        "separate_error": "0"
+      },
+      "charge": {
+        "keys": 128,
+        "pooled_error": "0",
+        "separate_error": "0"
+      }
+    },
+    {
+      "per_family": 512,
+      "five": {
+        "keys": 512,
+        "pooled_error": "1/24",
+        "separate_error": "0"
+      },
+      "scale": {
+        "keys": 1024,
+        "pooled_error": "0",
+        "separate_error": "0"
+      },
+      "charge": {
+        "keys": 1024,
+        "pooled_error": "0",
+        "separate_error": "0"
+      }
+    },
+    {
+      "per_family": 4096,
+      "five": {
+        "keys": 4096,
+        "pooled_error": "1/24",
+        "separate_error": "0"
+      },
+      "scale": {
+        "keys": 8192,
+        "pooled_error": "0",
+        "separate_error": "0"
+      },
+      "charge": {
+        "keys": 8192,
+        "pooled_error": "0",
+        "separate_error": "0"
+      }
+    }
+  ]
+}

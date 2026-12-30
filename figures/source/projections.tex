@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1mm,y=1mm,inner sep=1.5pt,
+  map/.style={-{Stealth[length=1.65mm,width=1.2mm]},draw=ctblue,
+    line width=.55pt}, tag/.style={font=\small,inner sep=1pt}]
+  \path[use as bounding box] (-38,-27) rectangle (38,2.5);
+  \node (joint) at (0,0) {$E$};
+  \node (dist) at (-19,-11) {$\mathcal V$};
+  \node (both) at (19,-11) {$\mathcal V\times\mathcal W$};
+  \node (dy) at (-19,-24) {$\R^{X^2\times B}$};
+  \node (sidis) at (19,-24) {$\prod_{h,d}\R^{X\times Z\times B}$};
+  \draw[map] (joint) -- node[tag,above left] {$\pi_F$} (dist.north);
+  \draw[map] (joint) -- node[tag,above right] {$(\pi_F,\pi_D)$} (both.north);
+  \draw[map] (dist) -- node[tag,left=1.2pt] {$\mathcal Y$} (dy);
+  \draw[map] (both) -- node[tag,right=1.2pt] {$\mathcal S$} (sidis);
+\end{tikzpicture}

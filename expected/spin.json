@@ -1,0 +1,179 @@
+{
+  "key": [
+    "26",
+    "-19",
+    "13",
+    "-12"
+  ],
+  "d_bound": "2",
+  "solutions": {
+    "++": [
+      "2",
+      "-1",
+      "3",
+      "-2"
+    ],
+    "+-": [
+      "-1/4",
+      "8",
+      "-2",
+      "3"
+    ],
+    "-+": [
+      "1/4",
+      "-8",
+      "2",
+      "-3"
+    ],
+    "--": [
+      "-2",
+      "1",
+      "-3",
+      "2"
+    ]
+  },
+  "neutron_pi_plus": {
+    "++": "-16",
+    "+-": "-259/4",
+    "-+": "-259/4",
+    "--": "-16"
+  },
+  "unconstrained": {
+    "identifiers": [
+      "++",
+      "+-",
+      "-+",
+      "--"
+    ],
+    "catalogue": {
+      "coverage": "all nondegenerate sign branches at this key",
+      "findings": {
+        "u positive": {
+          "status": "refuted",
+          "family_counterexample": "+-",
+          "ambient_counterexample": "+-"
+        },
+        "d bounded": {
+          "status": "refuted",
+          "family_counterexample": "+-",
+          "ambient_counterexample": "+-"
+        }
+      },
+      "common": [],
+      "principal_ids": [
+        "++",
+        "+-",
+        "-+",
+        "--"
+      ]
+    },
+    "feasible": "feasible",
+    "targets": [
+      "-2",
+      "-1/4",
+      "1/4",
+      "2"
+    ],
+    "minimum_error": "2"
+  },
+  "positive_u": {
+    "identifiers": [
+      "++",
+      "-+"
+    ],
+    "catalogue": {
+      "coverage": "all nondegenerate sign branches at this key",
+      "findings": {
+        "u positive": {
+          "status": "verified",
+          "family_counterexample": null,
+          "ambient_counterexample": "+-"
+        },
+        "d bounded": {
+          "status": "refuted",
+          "family_counterexample": "-+",
+          "ambient_counterexample": "+-"
+        }
+      },
+      "common": [
+        "u positive"
+      ],
+      "principal_ids": [
+        "++",
+        "-+"
+      ]
+    },
+    "feasible": "feasible",
+    "targets": [
+      "1/4",
+      "2"
+    ],
+    "minimum_error": "7/8"
+  },
+  "bounded_d": {
+    "identifiers": [
+      "++",
+      "--"
+    ],
+    "catalogue": {
+      "coverage": "all nondegenerate sign branches at this key",
+      "findings": {
+        "u positive": {
+          "status": "refuted",
+          "family_counterexample": "--",
+          "ambient_counterexample": "+-"
+        },
+        "d bounded": {
+          "status": "verified",
+          "family_counterexample": null,
+          "ambient_counterexample": "+-"
+        }
+      },
+      "common": [
+        "d bounded"
+      ],
+      "principal_ids": [
+        "++",
+        "--"
+      ]
+    },
+    "feasible": "feasible",
+    "targets": [
+      "-2",
+      "2"
+    ],
+    "minimum_error": "2"
+  },
+  "both": {
+    "identifiers": [
+      "++"
+    ],
+    "catalogue": {
+      "coverage": "all nondegenerate sign branches at this key",
+      "findings": {
+        "u positive": {
+          "status": "verified",
+          "family_counterexample": null,
+          "ambient_counterexample": "+-"
+        },
+        "d bounded": {
+          "status": "verified",
+          "family_counterexample": null,
+          "ambient_counterexample": "+-"
+        }
+      },
+      "common": [
+        "u positive",
+        "d bounded"
+      ],
+      "principal_ids": [
+        "++"
+      ]
+    },
+    "feasible": "feasible",
+    "targets": [
+      "2"
+    ],
+    "minimum_error": "0"
+  }
+}

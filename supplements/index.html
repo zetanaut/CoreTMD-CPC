@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Core TMD and the Typed TMD · CoreTMD</title>
+<meta name="author" content="Dustin Keller">
+<meta name="description" content="Supplementary material for The Core TMD and the Typed TMD. Recoil calculations, derivations and reproducible software.">
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="1.7" transform="rotate(-30 18 18)">
+<ellipse cx="18" cy="12" rx="14" ry="7"/><ellipse cx="18" cy="18" rx="14" ry="7"/>
+<ellipse cx="18" cy="24" rx="14" ry="7"/></g><circle cx="18" cy="18" r="3" fill="#bd4d30"/></svg>CoreTMD</a>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Overview</a><a href="s1.html">S1 · Analysis</a><a href="s2.html">S2 · Reproduction</a><a href="index.html#files">Files ↓</a></nav>
+</div></header>
+<main id="content" class="wrap">
+<section class="hero">
+<div class="eyebrow">Supplementary material</div>
+<h1>The Core TMD <i>and</i> the Typed TMD</h1>
+<p class="subtitle">A mathematical and computational framework for hadronic phenomenology</p>
+<p class="byline">Dustin Keller <span>University of Virginia</span></p>
+</section>
+<div class="pair">
+<a class="choice" href="s1.html"><span class="eyebrow">S1 &nbsp; / &nbsp; Derivations</span>
+<h2>Recoil calculations and checks</h2>
+<p>See how exchanging two profiles can give identical predictions in the measured E605 bins and different recoil fractions in a proton–proton calculation.</p>
+<span class="go">Read the analysis <b>→</b></span></a>
+<a class="choice" href="s2.html"><span class="eyebrow">S2 &nbsp; / &nbsp; Software</span>
+<h2>Reproducible calculations</h2>
+<p>Use Python to compare fit restrictions, test which quantities the predictions determine and repeat the numerical examples in the paper.</p>
+<span class="go">Open the walkthrough <b>→</b></span></a>
+</div>
+<section class="lookup" id="links"><div><div class="eyebrow">An example from Table 6</div>
+<h2>How much does the profile shape matter?</h2></div>
+<div class="study"><p>In the reduced E605 model, requiring the same profile for both hadrons
+raises the fit score by 20.15 with free knots. The increase falls to 2.04 with cubic tapers
+and 0.71 with tapered exponentials. The choice of allowed shapes affects how much the fit
+appears to favor separate profiles.</p>
+<p><a href="s1.html#refits">Compare all seven families</a> or use the software to
+<a href="s2.html#regularity">recompute the scores</a> and
+<a href="s2.html#diagnostics">inspect the fitted profiles</a>.</p></div></section>
+<section class="lookup" id="files"><div><div class="eyebrow">CoreTMD 0.4.0rc2</div>
+<h2>Downloads</h2><p>The S2 archive includes both S1 files. Download the PDF on its own if you just want to read the derivations.</p></div>
+<ul class="downloads"><li><a href="recoil_checks.pdf" download><span>S1 · Recoil calculations</span><small>PDF · 308.0 kB &nbsp; ↓</small></a></li>
+<li><a href="recoil_checks.tex" download><span>S1 · LaTeX source</span><small>TeX · 21.8 kB &nbsp; ↓</small></a></li>
+<li><a href="CoreTMD_CPC_Reproduction.zip" download><span>S2 · Software and data</span><small>ZIP · 434.7 kB &nbsp; ↓</small></a></li>
+</ul></section></main>
+<footer><div class="wrap bottom"><span>Dustin Keller · University of Virginia</span><span>CoreTMD 0.4.0rc2</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

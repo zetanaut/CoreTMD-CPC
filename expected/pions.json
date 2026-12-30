@@ -1,0 +1,236 @@
+{
+  "rows": [
+    {
+      "t": "-1/5",
+      "light": "4/5",
+      "strange": "3/2",
+      "positive": [
+        "25",
+        "33"
+      ],
+      "pair": "277/10",
+      "negative": "101/5"
+    },
+    {
+      "t": "-4/35",
+      "light": "31/35",
+      "strange": "9/7",
+      "positive": [
+        "25",
+        "33"
+      ],
+      "pair": "953/35",
+      "negative": "719/35"
+    },
+    {
+      "t": "0",
+      "light": "1",
+      "strange": "1",
+      "positive": [
+        "25",
+        "33"
+      ],
+      "pair": "27",
+      "negative": "21"
+    },
+    {
+      "t": "4/35",
+      "light": "39/35",
+      "strange": "5/7",
+      "positive": [
+        "25",
+        "33"
+      ],
+      "pair": "953/35",
+      "negative": "751/35"
+    },
+    {
+      "t": "1/5",
+      "light": "6/5",
+      "strange": "1/2",
+      "positive": [
+        "25",
+        "33"
+      ],
+      "pair": "277/10",
+      "negative": "109/5"
+    }
+  ],
+  "coverage": "exactly the listed nodes of this sign",
+  "slope": "1/4",
+  "negative_from_pair": {
+    "left": {
+      "lower_bound": "0",
+      "minimum_error": "0",
+      "status": "verified"
+    },
+    "right": {
+      "lower_bound": "0",
+      "minimum_error": "0",
+      "status": "verified"
+    },
+    "union": {
+      "lower_bound": "4/5",
+      "minimum_error": "4/5",
+      "status": "refuted"
+    },
+    "witness": [
+      {
+        "family": "left",
+        "case": "-1/5",
+        "reading": "277/10",
+        "key": "277/10",
+        "target": "101/5",
+        "in_region": true
+      },
+      {
+        "family": "right",
+        "case": "1/5",
+        "reading": "277/10",
+        "key": "277/10",
+        "target": "109/5",
+        "in_region": true
+      }
+    ]
+  },
+  "signed_from_pair": {
+    "left": {
+      "lower_bound": "0",
+      "minimum_error": "0",
+      "status": "verified"
+    },
+    "right": {
+      "lower_bound": "0",
+      "minimum_error": "0",
+      "status": "verified"
+    },
+    "union": {
+      "lower_bound": "1/5",
+      "minimum_error": "1/5",
+      "status": "refuted"
+    },
+    "witness": [
+      {
+        "family": "left",
+        "case": "-1/5",
+        "reading": "277/10",
+        "key": "277/10",
+        "target": "-1/5",
+        "in_region": true
+      },
+      {
+        "family": "right",
+        "case": "1/5",
+        "reading": "277/10",
+        "key": "277/10",
+        "target": "1/5",
+        "in_region": true
+      }
+    ]
+  },
+  "signed_from_negative": {
+    "left": {
+      "lower_bound": "0",
+      "minimum_error": "0",
+      "status": "verified"
+    },
+    "right": {
+      "lower_bound": "0",
+      "minimum_error": "0",
+      "status": "verified"
+    },
+    "union": {
+      "lower_bound": "0",
+      "minimum_error": "0",
+      "status": "verified"
+    },
+    "witness": [
+      {
+        "family": "left",
+        "case": "-1/5",
+        "reading": "101/5",
+        "key": "101/5",
+        "target": "-1/5",
+        "in_region": true
+      },
+      {
+        "family": "left",
+        "case": "-1/5",
+        "reading": "101/5",
+        "key": "101/5",
+        "target": "-1/5",
+        "in_region": true
+      }
+    ]
+  },
+  "magnitude_from_pair": {
+    "left": {
+      "lower_bound": "1/35",
+      "minimum_error": "1/35",
+      "status": "refuted"
+    },
+    "right": {
+      "lower_bound": "1/35",
+      "minimum_error": "1/35",
+      "status": "refuted"
+    },
+    "union": {
+      "lower_bound": "1/35",
+      "minimum_error": "1/35",
+      "status": "refuted"
+    },
+    "witness": [
+      {
+        "family": "left",
+        "case": "0",
+        "reading": "27",
+        "key": "27",
+        "target": "0",
+        "in_region": true
+      },
+      {
+        "family": "left",
+        "case": "-4/35",
+        "reading": "953/35",
+        "key": "953/35",
+        "target": "4/35",
+        "in_region": true
+      }
+    ]
+  },
+  "magnitude_from_negative": {
+    "left": {
+      "lower_bound": "0",
+      "minimum_error": "0",
+      "status": "verified"
+    },
+    "right": {
+      "lower_bound": "0",
+      "minimum_error": "0",
+      "status": "verified"
+    },
+    "union": {
+      "lower_bound": "0",
+      "minimum_error": "0",
+      "status": "verified"
+    },
+    "witness": [
+      {
+        "family": "left",
+        "case": "-1/5",
+        "reading": "101/5",
+        "key": "101/5",
+        "target": "1/5",
+        "in_region": true
+      },
+      {
+        "family": "left",
+        "case": "-1/5",
+        "reading": "101/5",
+        "key": "101/5",
+        "target": "1/5",
+        "in_region": true
+      }
+    ]
+  }
+}

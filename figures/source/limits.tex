@@ -1,0 +1,20 @@
+\begin{tikzpicture}[ctfig]
+\ctframe{61}
+\node[cthead] at (1,58) {Collinear inputs};
+\node[cthead] at (62,58) {Short-distance terms};
+\node[cthead] at (133,58) {Transverse structure};
+\draw[ctline] (1,54)--(41,54) (62,54)--(114,54) (133,54)--(175,54);
+\node[ctbox,minimum width=40mm] (g) at (21,44) {GPDs $\boldsymbol G$\\[-1pt]\cttiny Momentum transfer $\Delta$};
+\node[ctbox,minimum width=40mm] (f) at (21,9) {PDFs $\boldsymbol f$\\[-1pt]\cttiny Forward};
+\node[ctbox,minimum width=42mm] (w) at (154,44) {GTMD $\mathcal F$\\[-1pt]\cttiny Momentum transfer $\Delta$};
+\node[ctend,minimum width=42mm] (m) at (154,9) {TMD $F$\\[-1pt]\cttiny Forward};
+\node[ctbox,minimum width=46mm] (u) at (88,44) {$[\mathcal F]_{\rm sd}$\\[-1pt]\cttiny Off-forward expansion};
+\node[ctend,minimum width=46mm] (v) at (88,9) {$[F]_{\rm sd}$\\[-1pt]\cttiny Forward expansion};
+\draw[ctedge] (g)--node[above] {$M_{\rm off}$} (u);
+\draw[ctedge] (f)--node[above] {$M_{\rm fwd}$} (v);
+\draw[ctedge] (w)--node[above] {$A_{\rm off}$} (u);
+\draw[ctedge] (m)--node[above] {$A_{\rm fwd}$} (v);
+\draw[ctedge] (g)--node[right] {$L_c$} node[cttext,left] {$\Delta\to0$} (f);
+\draw[ctedge] (w)--node[right] {$L_T$} node[cttext,left] {$\Delta\to0$} (m);
+\draw[ctedge] (u)--node[right] {$L_{\rm sd}$} node[cttext,left] {$\Delta\to0$} (v);
+\end{tikzpicture}

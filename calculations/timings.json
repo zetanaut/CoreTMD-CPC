@@ -1,0 +1,88 @@
+{
+  "charge_degeneracy": {
+    "shared": [
+      "1",
+      "1",
+      "1",
+      "18",
+      "22",
+      "18",
+      "22"
+    ],
+    "q": [
+      "1",
+      "25/24"
+    ]
+  },
+  "grids": [
+    {
+      "per_family": 64,
+      "five": {
+        "keys": 64,
+        "pooled_error": "1/24",
+        "separate_error": "0",
+        "median_ms": 3.401
+      },
+      "scale": {
+        "keys": 128,
+        "pooled_error": "0",
+        "separate_error": "0",
+        "median_ms": 4.3
+      },
+      "charge": {
+        "keys": 128,
+        "pooled_error": "0",
+        "separate_error": "0",
+        "median_ms": 4.864
+      }
+    },
+    {
+      "per_family": 512,
+      "five": {
+        "keys": 512,
+        "pooled_error": "1/24",
+        "separate_error": "0",
+        "median_ms": 27.6
+      },
+      "scale": {
+        "keys": 1024,
+        "pooled_error": "0",
+        "separate_error": "0",
+        "median_ms": 34.191
+      },
+      "charge": {
+        "keys": 1024,
+        "pooled_error": "0",
+        "separate_error": "0",
+        "median_ms": 39.605
+      }
+    },
+    {
+      "per_family": 4096,
+      "five": {
+        "keys": 4096,
+        "pooled_error": "1/24",
+        "separate_error": "0",
+        "median_ms": 228.414
+      },
+      "scale": {
+        "keys": 8192,
+        "pooled_error": "0",
+        "separate_error": "0",
+        "median_ms": 305.936
+      },
+      "charge": {
+        "keys": 8192,
+        "pooled_error": "0",
+        "separate_error": "0",
+        "median_ms": 345.772
+      }
+    }
+  ],
+  "runtime": [
+    "CPython",
+    "3.9.23",
+    "Darwin",
+    "arm64"
+  ]
+}

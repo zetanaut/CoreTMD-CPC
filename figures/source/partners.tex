@@ -1,0 +1,31 @@
+\begin{tikzpicture}[ctfig]
+\ctframe{62}
+\node[cthead] at (1,57.6) {E605 recoil with two profile assignments};
+\node[cthead] at (92,57.6) {Four transversity and Collins solutions};
+\draw[ctline] (86,1)--(86,61);
+\node[ctnode] (a) at (8,42) {$s_A$};
+\node[ctnode] (b) at (8,19) {$s_B$};
+\node[ctnode] (c) at (45,42) {$O(s_A)$};
+\node[ctnode] (d) at (45,19) {$O(s_B)$};
+\draw[ctedge] (a)--node[above] {$p\,\mathrm{Cu}$} (c);
+\draw[ctedge] (b)--node[above] {$p\,\mathrm{Cu}$} (d);
+\draw[ctedge] (a)--node[right] {$\sigma$} (b);
+\draw[ctedge] (c)--node[right] {$\mathrm{id}$} (d);
+\node[cttext,text=ctteal] at (72,49.3) {$(P_1,R(1))$};
+\node[cttext] at (72,42) {$(0.39137,0.57364)$};
+\node[text=ctrust,font=\large] at (72,30.5) {$\ne$};
+\node[cttext] at (72,19) {$(0.38975,0.53517)$};
+\draw[ctguide] (58,49)--(58,14);
+\node[cttext] at (41,5.6) {The two assignments agree on all 64 fitted bins.};
+\node[ctbox,minimum height=9mm,minimum width=24mm] (i) at (105,42) {$u=2$};
+\node[ctbox,minimum height=9mm,minimum width=24mm] (j) at (162,42) {$u=-1/4$};
+\node[ctbox,minimum height=9mm,minimum width=24mm] (k) at (105,19) {$u=-2$};
+\node[ctbox,minimum height=9mm,minimum width=24mm] (l) at (162,19) {$u=1/4$};
+\draw[ctblue,<->,semithick] (i)--node[cttext,above] {interchange} (j);
+\draw[ctblue,<->,semithick] (k)--(l);
+\draw[ctteal,<->,semithick] (i)--(k);
+\draw[ctteal,<->,semithick] (j)--(l);
+\node[cttext,text=ctteal] at (133.5,30.5) {common sign reversal};
+\node[cttext] at (105,5.6) {Neutron $-16$};
+\node[cttext] at (162,5.6) {Neutron $-259/4$};
+\end{tikzpicture}

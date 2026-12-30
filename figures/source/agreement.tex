@@ -1,0 +1,39 @@
+\begin{tikzpicture}[ctfig]
+\ctframe{75}
+\draw[ctline] (86,3)--(86,73);
+\node[cthead] at (1,70) {Two fits at the same prediction};
+\node[cthead] at (92,70) {One pair yield, two negative-pion predictions};
+\node[ctnode] (p) at (18,53) {$X_i\times_Y X_j$};
+\node[ctnode] (xj) at (53,53) {$X_j$};
+\node[ctnode] (xi) at (18,27) {$X_i$};
+\node[ctnode] (y) at (53,27) {$Y$};
+\node[ctnode] (v) at (78,27) {$V$};
+\draw[ctedge] (p)--node[above] {$p_j$} (xj);
+\draw[ctedge] (p)--node[left] {$p_i$} (xi);
+\draw[ctonto] (xi)--node[below] {$O_i$} (y);
+\draw[ctonto] (xj)--node[right] {$O_j$} (y);
+\draw[ctblue,thin] (21,45)--(24,45)--(24,48);
+\draw[ctedge,draw=ctteal] (y.east) to[bend left=32] node[above,text=ctteal] {$k_i$} (v.west);
+\draw[ctedge,draw=ctrust,dashed] (y.east) to[bend right=32] node[below,text=ctrust] {$k_j$} (v.west);
+\node[cttext] at (41,9) {The square gives $O_i p_i=O_j p_j$.\\A common answer also requires $J_i p_i=J_j p_j$.};
+\begin{scope}[shift={(108,16)},x=67mm,y=22mm]
+\draw[ctink,->] (0,-.11)--(0,2.03) node[above] {$N$};
+\draw[ctink,->] (0,-.11)--(.9,-.11) node[right] {$B$};
+\foreach \x/\l in {0/27,.35/27.35,.7/27.7}
+  \draw[ctink] (\x,-.11)--++(0,-.04) node[below,cttext] {$\l$};
+\foreach \y/\l in {0/20.2,.8/21,1.6/21.8}{
+  \draw[ctink] (0,\y)--++(-.017,0) node[left,cttext] {$\l$};
+  \draw[ctguide] (0,\y)--(.7,\y);
+}
+\draw[ctline] (.7,0)--(.7,1.6);
+\draw[ctteal,line width=1.1pt] plot[domain=0:1,samples=50,variable=\t] ({.7*\t*\t},{.8+.8*\t});
+\draw[ctrust,line width=1.1pt,dash pattern=on 3.1pt off 1.8pt] plot[domain=0:1,samples=50,variable=\t] ({.7*\t*\t},{.8-.8*\t});
+\node[ctmark,fill=ctteal] at (.7,1.6) {};
+\node[ctmark,fill=ctrust] at (.7,0) {};
+\node[ctmark] at (0,.8) {};
+\node[cttext,text=ctteal,fill=white] at (.335,1.65) {$k_i\ (t\ge 0)$};
+\node[cttext,text=ctrust,fill=white] at (.335,.005) {$k_j\ (t\le 0)$};
+\draw[<->,ctink,semithick] (.77,0)--node[cttext,fill=white,text=ctink] {$1.6$} (.77,1.6);
+\end{scope}
+\node[cttext] at (133.5,3.2) {Pair yield $B$ in reduced units};
+\end{tikzpicture}

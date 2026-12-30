@@ -1,0 +1,40 @@
+\begin{tikzpicture}[ctfig]
+\ctframe{70}
+\draw[ctline] (85,2)--(85,68);
+\node[cthead] at (1,66) {Full proton and pion values};
+\node[cthead] at (92,66) {Allowed Drell--Yan yield $J$};
+\begin{scope}[shift={(12,12)},x=54mm,y=54mm]
+\fill[ctlight] (.2,.2) rectangle (.7625,.7625);
+\fill[ctpeach] (0,0) rectangle (.45,.45);
+\fill[ctmint] (.2,.2) rectangle (.45,.45);
+\draw[ctblue,line width=.88pt] (.2,.2) rectangle (.7625,.7625);
+\draw[ctrust,line width=.88pt,dash pattern=on 3pt off 2pt] (0,0) rectangle (.45,.45);
+\draw[ctink,-{Stealth}] (-.04,-.04)--(.93,-.04) node[right] {$u$};
+\draw[ctink,-{Stealth}] (-.04,-.04)--(-.04,.91) node[left] {$v$};
+\foreach \u/\lb in {0/0.8,.2/1,.45/1.25,.7625/1.5625}{
+ \draw[ctink] (\u,-.04)--++(0,-.022) node[below,cttext] {$\lb$};
+ \draw[ctink] (-.04,\u)--++(-.022,0) node[left,cttext] {$\lb$};}
+\draw[ctteal,line width=1.25pt,domain=1:1.5625,samples=81,smooth]
+ plot (\x-.8,{1.5625/\x-.8});
+\foreach \u/\v in {.2/.7625,.7625/.2}{\fill[ctteal] (\u,\v) circle[radius=1.9pt];}
+\filldraw[fill=ctrust,draw=white,line width=.65pt] (.45,.45) circle[radius=3pt];
+\node[cttext,anchor=west,text=ctteal] at (.85,.54) {$uv=25/16$};
+\draw[ctteal,->] (.845,.54)--(.68,.54)--(.517,.396);
+\node[cttext,anchor=west,text=ctblue] at (.85,.7625) {Transported};
+\draw[ctblue] (.76,.7625)--(.84,.7625);
+\node[cttext,anchor=west,text=ctrust] at (.85,.079) {Copied};
+\draw[ctrust,dashed] (.45,.079)--(.84,.079);
+\end{scope}
+\foreach \x/\lbl in {96/1,116/1.075,129.3333/1.125,171/1.28125}{
+ \draw[ctguide] (\x,11)--(\x,52);
+ \draw[ctink] (\x,11)--(\x,9.6) node[cttext,below] {$\lbl$};}
+\draw[ctink,->] (93,11)--(175,11);
+\node[cttext,anchor=west] at (94,57) {Transported bounds, either tolerance};
+\node[cttext,anchor=west] at (94,41.5) {Copied bounds, exact value};
+\node[cttext,anchor=west] at (94,26) {Copied bounds, tolerance $1/16$};
+\draw[ctblue,line width=1.5pt] (96,51)--(171,51);
+\foreach \x in {96,171}{\fill[ctblue] (\x,51) circle[radius=2.25pt];}
+\fill[ctrust] (129.3333,35.5) circle[radius=2.8pt];
+\draw[ctrust,line width=1.5pt] (116,20)--(129.3333,20);
+\foreach \x in {116,129.3333}{\fill[ctrust] (\x,20) circle[radius=2.25pt];}
+\end{tikzpicture}

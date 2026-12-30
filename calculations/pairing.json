@@ -1,0 +1,96 @@
+{
+  "reciprocal": {
+    "reason": "preserved",
+    "multipliers": [
+      [
+        "2"
+      ]
+    ]
+  },
+  "with_conjugation": {
+    "reason": "conjugation",
+    "table": [
+      "F",
+      0,
+      0
+    ],
+    "row": 0,
+    "value": "2"
+  },
+  "sign": {
+    "reason": "preserved",
+    "multipliers": [
+      [
+        "-1"
+      ]
+    ]
+  },
+  "offset": {
+    "reason": "offset",
+    "table": [
+      "D",
+      1,
+      1
+    ],
+    "row": 0,
+    "column": 2,
+    "value": 1
+  },
+  "zero": {
+    "reason": "zero",
+    "table": [
+      "D",
+      1,
+      1
+    ],
+    "row": 0
+  },
+  "single_fraction": {
+    "reason": "scale",
+    "table": [
+      "D",
+      1,
+      1
+    ],
+    "row": 0,
+    "actual": "2",
+    "expected": "1"
+  },
+  "interchanged_fractions": {
+    "reason": "mixing",
+    "table": [
+      "F",
+      0,
+      0
+    ],
+    "row": 0,
+    "column": 1,
+    "value": 1
+  },
+  "multiple_radii": {
+    "reason": "preserved",
+    "multipliers": [
+      [
+        "1",
+        "-1",
+        "1"
+      ],
+      [
+        "-1",
+        "1",
+        "-1"
+      ]
+    ]
+  },
+  "one_wrong_sign": {
+    "reason": "scale",
+    "table": [
+      "D",
+      3,
+      1
+    ],
+    "row": 7,
+    "actual": "1",
+    "expected": "-1"
+  }
+}

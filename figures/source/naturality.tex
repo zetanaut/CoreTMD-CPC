@@ -1,0 +1,10 @@
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\node (a) at (0,1.15) {$\mathsf H(X,X)$};
+\node (b) at (3.8,1.15) {$\mathsf H(X,X)$};
+\node (c) at (0,0) {$\mathsf H(B,X)$};
+\node (d) at (3.8,0) {$\mathsf H(B,X)$};
+\draw[->] (a) -- node[above] {$\beta_X$} (b);
+\draw[->] (c) -- node[below] {$\beta_B$} (d);
+\draw[->] (a) -- node[left] {$-\circ g$} (c);
+\draw[->] (b) -- node[right] {$-\circ g$} (d);
+\end{tikzpicture}

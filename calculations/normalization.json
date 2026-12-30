@@ -1,0 +1,299 @@
+{
+  "c": "5/4",
+  "epsilon": "1/16",
+  "sidis": "41/32",
+  "grid": [
+    "1",
+    "5/4",
+    "23/16",
+    "25/16"
+  ],
+  "finite_tests": {
+    "transported": {
+      "left_coverage": "listed finite input table only",
+      "right_coverage": "listed finite destination table only",
+      "distinct": [
+        16,
+        16
+      ],
+      "pairs_checked": 16,
+      "support": "verified",
+      "response": "verified",
+      "absent_on_right": {
+        "count": 0,
+        "example": null
+      },
+      "absent_on_left": {
+        "count": 0,
+        "example": null
+      },
+      "response_conflicts": {
+        "count": 0,
+        "example": null
+      }
+    },
+    "copied": {
+      "left_coverage": "listed finite input table only",
+      "right_coverage": "listed finite destination table only",
+      "distinct": [
+        16,
+        16
+      ],
+      "pairs_checked": 28,
+      "support": "refuted",
+      "response": "verified",
+      "absent_on_right": {
+        "count": 12,
+        "example": {
+          "left": [
+            "1",
+            "23/16"
+          ],
+          "right": [
+            "5/4",
+            "115/64"
+          ],
+          "left_ids": [
+            "P2"
+          ],
+          "right_ids": []
+        }
+      },
+      "absent_on_left": {
+        "count": 12,
+        "example": {
+          "left": [
+            "4/5",
+            "4/5"
+          ],
+          "right": [
+            "1",
+            "1"
+          ],
+          "left_ids": [],
+          "right_ids": [
+            "C0"
+          ]
+        }
+      },
+      "response_conflicts": {
+        "count": 0,
+        "example": null
+      }
+    },
+    "stale_external": {
+      "left_coverage": "listed finite input table only",
+      "right_coverage": "listed finite destination table only",
+      "distinct": [
+        16,
+        16
+      ],
+      "pairs_checked": 16,
+      "support": "verified",
+      "response": "refuted",
+      "absent_on_right": {
+        "count": 0,
+        "example": null
+      },
+      "absent_on_left": {
+        "count": 0,
+        "example": null
+      },
+      "response_conflicts": {
+        "count": 16,
+        "example": {
+          "left": [
+            "1",
+            "1"
+          ],
+          "right": [
+            "5/4",
+            "5/4"
+          ],
+          "left_ids": [
+            "P0"
+          ],
+          "right_ids": [
+            "Q0"
+          ],
+          "observed_left": [
+            "1",
+            "1"
+          ],
+          "observed_right": [
+            "1",
+            "4/5"
+          ]
+        }
+      }
+    }
+  },
+  "dy": {
+    "exact": {
+      "original": {
+        "interval": [
+          "1",
+          "41/32"
+        ],
+        "rows": 3,
+        "witnesses": [
+          {
+            "id": "P3",
+            "values": [
+              "1",
+              "25/16"
+            ],
+            "sidis": "41/32",
+            "dy": "1"
+          },
+          {
+            "id": "P12",
+            "values": [
+              "25/16",
+              "1"
+            ],
+            "sidis": "41/32",
+            "dy": "41/32"
+          }
+        ]
+      },
+      "transported": {
+        "interval": [
+          "1",
+          "41/32"
+        ],
+        "rows": 3,
+        "witnesses": [
+          {
+            "id": "Q3",
+            "values": [
+              "5/4",
+              "125/64"
+            ],
+            "sidis": "41/32",
+            "dy": "1"
+          },
+          {
+            "id": "Q12",
+            "values": [
+              "125/64",
+              "5/4"
+            ],
+            "sidis": "41/32",
+            "dy": "41/32"
+          }
+        ]
+      },
+      "copied": {
+        "interval": [
+          "9/8",
+          "9/8"
+        ],
+        "rows": 1,
+        "witnesses": [
+          {
+            "id": "C15",
+            "values": [
+              "25/16",
+              "25/16"
+            ],
+            "sidis": "41/32",
+            "dy": "9/8"
+          },
+          {
+            "id": "C15",
+            "values": [
+              "25/16",
+              "25/16"
+            ],
+            "sidis": "41/32",
+            "dy": "9/8"
+          }
+        ]
+      }
+    },
+    "tolerance": {
+      "original": {
+        "interval": [
+          "1",
+          "41/32"
+        ],
+        "rows": 5,
+        "witnesses": [
+          {
+            "id": "P2",
+            "values": [
+              "1",
+              "23/16"
+            ],
+            "sidis": "39/32",
+            "dy": "1"
+          },
+          {
+            "id": "P12",
+            "values": [
+              "25/16",
+              "1"
+            ],
+            "sidis": "41/32",
+            "dy": "41/32"
+          }
+        ]
+      },
+      "transported": {
+        "interval": [
+          "1",
+          "41/32"
+        ],
+        "rows": 5,
+        "witnesses": [
+          {
+            "id": "Q2",
+            "values": [
+              "5/4",
+              "115/64"
+            ],
+            "sidis": "39/32",
+            "dy": "1"
+          },
+          {
+            "id": "Q12",
+            "values": [
+              "125/64",
+              "5/4"
+            ],
+            "sidis": "41/32",
+            "dy": "41/32"
+          }
+        ]
+      },
+      "copied": {
+        "interval": [
+          "43/40",
+          "9/8"
+        ],
+        "rows": 3,
+        "witnesses": [
+          {
+            "id": "C11",
+            "values": [
+              "23/16",
+              "25/16"
+            ],
+            "sidis": "39/32",
+            "dy": "43/40"
+          },
+          {
+            "id": "C15",
+            "values": [
+              "25/16",
+              "25/16"
+            ],
+            "sidis": "41/32",
+            "dy": "9/8"
+          }
+        ]
+      }
+    }
+  }
+}

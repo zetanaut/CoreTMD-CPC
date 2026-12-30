@@ -1,0 +1,30 @@
+% Local names for the diagrams in the CPC article. Requires TikZ and amsmath.
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ctink}{HTML}{172F46}
+\definecolor{ctblue}{HTML}{185982}
+\definecolor{ctteal}{HTML}{006C66}
+\definecolor{ctrust}{HTML}{A43F20}
+\definecolor{ctgray}{HTML}{455C6C}
+\definecolor{ctline}{HTML}{B8C8CF}
+\definecolor{ctlight}{HTML}{EDF4F8}
+\definecolor{ctmint}{HTML}{E6F4F0}
+\definecolor{ctpeach}{HTML}{FBEDE5}
+\newcommand{\cttiny}{\sffamily\fontsize{8.3}{10.3}\selectfont}
+\newcommand{\ctnormal}{\sffamily\fontsize{9.3}{11.4}\selectfont}
+\newcommand{\ctlabel}[1]{{\cttiny\bfseries #1}}
+\newcommand{\ctframe}[1]{\path[use as bounding box] (0,0) rectangle (176,#1);}
+\tikzset{
+  ctfig/.style={x=1mm,y=1mm,every node/.style={text=ctink,inner sep=1.1mm,
+    align=center,font=\ctnormal},>={Stealth[length=2.15mm,width=1.42mm]}},
+  ctbox/.style={draw=ctblue,fill=ctlight,line width=.48pt,rounded corners=.8mm,minimum height=12mm},
+  ctend/.style={ctbox,draw=ctteal,fill=ctmint},
+  ctnode/.style={font=\fontsize{12}{14}\selectfont,inner sep=1.3mm},
+  ctedge/.style={->,draw=ctblue,line width=.72pt},
+  ctonto/.style={-{Stealth[scale=.82]Stealth[scale=.82]},draw=ctblue,line width=.72pt},
+  cttry/.style={ctedge,draw=ctrust,dash pattern=on 3.1pt off 2pt},
+  cttext/.style={font=\cttiny,text=ctgray,inner sep=.6mm},
+  cthead/.style={anchor=west,font=\ctnormal\bfseries,text=ctblue,inner sep=0pt},
+  ctline/.style={draw=ctline,line width=.48pt},
+  ctguide/.style={ctline,dash pattern=on 2pt off 1.8pt},
+  ctmark/.style={circle,fill=ctink,inner sep=0pt,minimum size=1.65mm}
+}

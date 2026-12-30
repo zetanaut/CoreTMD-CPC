@@ -1,0 +1,8 @@
+{
+  "situation": "pions",
+  "frame": "one node",
+  "accuracy": "reduced",
+  "convention": "fixed proton rows",
+  "observation_columns": ["B"],
+  "target_column": "N"
+}

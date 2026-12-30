@@ -1,0 +1,1090 @@
+{
+  "inputs": {
+    "partner 1": {
+      "construction": {
+        "collinear": "fixed member",
+        "matching": "unit coefficient",
+        "evolution": "common law, a=1",
+        "restrictions": "partner = D = 1, both readings in {2,4}",
+        "evidence": "illustrative assumption",
+        "selection": "retain both inputs"
+      },
+      "coverage": "Both points of the stipulated grid",
+      "states": {
+        "2": {
+          "U": 1,
+          "B": 1,
+          "G": 2,
+          "a": 1,
+          "partner": 1,
+          "D": 1
+        },
+        "4": {
+          "U": 1,
+          "B": 1,
+          "G": 4,
+          "a": 1,
+          "partner": 1,
+          "D": 1
+        }
+      }
+    },
+    "partner 2": {
+      "construction": {
+        "collinear": "fixed member",
+        "matching": "unit coefficient",
+        "evolution": "common law, a=1",
+        "restrictions": "partner = D = 2, both readings in {2,4}",
+        "evidence": "illustrative assumption",
+        "selection": "retain both inputs"
+      },
+      "coverage": "Both points of the stipulated grid",
+      "states": {
+        "2": {
+          "U": 1,
+          "B": 1,
+          "G": 1,
+          "a": 1,
+          "partner": 2,
+          "D": 2
+        },
+        "4": {
+          "U": 1,
+          "B": 1,
+          "G": 2,
+          "a": 1,
+          "partner": 2,
+          "D": 2
+        }
+      }
+    }
+  },
+  "constructions": {
+    "partner 1": {
+      "collinear": "fixed member",
+      "matching": "unit coefficient",
+      "evolution": "common law, a=1",
+      "restrictions": "partner = D = 1, both readings in {2,4}",
+      "evidence": "illustrative assumption",
+      "selection": "retain both inputs"
+    },
+    "partner 2": {
+      "collinear": "fixed member",
+      "matching": "unit coefficient",
+      "evolution": "common law, a=1",
+      "restrictions": "partner = D = 2, both readings in {2,4}",
+      "evidence": "illustrative assumption",
+      "selection": "retain both inputs"
+    }
+  },
+  "index": [
+    {
+      "family": "partner 1",
+      "case": "2",
+      "id": "0",
+      "D2": "1"
+    },
+    {
+      "family": "partner 1",
+      "case": "4",
+      "id": "1",
+      "D2": "1"
+    },
+    {
+      "family": "partner 2",
+      "case": "2",
+      "id": "2",
+      "D2": "4"
+    },
+    {
+      "family": "partner 2",
+      "case": "4",
+      "id": "3",
+      "D2": "4"
+    }
+  ],
+  "records": {
+    "strict_rounds": 0,
+    "classes": {
+      "low": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 0
+      },
+      "high": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 0
+      }
+    },
+    "transport": {
+      "up": [
+        0,
+        1,
+        2
+      ],
+      "down": [
+        0,
+        1,
+        2
+      ]
+    },
+    "routes": {
+      "up": {
+        "source": "low",
+        "target": "high",
+        "inverse": "down"
+      },
+      "down": {
+        "source": "high",
+        "target": "low",
+        "inverse": "up"
+      }
+    },
+    "decoder": {
+      "low": [
+        "2",
+        "4",
+        "1"
+      ],
+      "high": [
+        "2",
+        "4",
+        "1"
+      ]
+    },
+    "counts": {
+      "low": [
+        3,
+        3
+      ],
+      "high": [
+        3,
+        3
+      ]
+    },
+    "witness": {
+      "low": null,
+      "high": null
+    }
+  },
+  "original": {
+    "key": "response",
+    "region": "all readings",
+    "error": "0",
+    "slope": null,
+    "families": {
+      "partner 1": {
+        "domain": {
+          "status": "feasible",
+          "witness": {
+            "family": "partner 1",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2"
+            ],
+            "target": "2",
+            "in_region": true
+          }
+        },
+        "cases": 2,
+        "lookup": {
+          "status": "verified",
+          "rule": [
+            {
+              "key": [
+                "2",
+                "2"
+              ],
+              "answer": "2"
+            },
+            {
+              "key": [
+                "4",
+                "4"
+              ],
+              "answer": "4"
+            }
+          ],
+          "minimum_error": "0",
+          "lower_bound": "0",
+          "pair": [
+            {
+              "family": "partner 1",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2"
+              ],
+              "target": "2",
+              "in_region": true
+            },
+            {
+              "family": "partner 1",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2"
+              ],
+              "target": "2",
+              "in_region": true
+            }
+          ]
+        },
+        "region": {
+          "status": "feasible",
+          "witness": {
+            "family": "partner 1",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2"
+            ],
+            "target": "2",
+            "in_region": true
+          },
+          "width": "2",
+          "lower_bound": "2",
+          "endpoints": [
+            {
+              "family": "partner 1",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2"
+              ],
+              "target": "2",
+              "in_region": true
+            },
+            {
+              "family": "partner 1",
+              "case": "4",
+              "reading": [
+                "4",
+                "4"
+              ],
+              "key": [
+                "4",
+                "4"
+              ],
+              "target": "4",
+              "in_region": true
+            }
+          ]
+        },
+        "scope": {
+          "situation": "aligned one flavour",
+          "frame": "one fixed node",
+          "accuracy": "reduced products",
+          "convention": "common scalar normalization",
+          "response": "(DY, SIDIS)",
+          "target": "reference proton f1"
+        },
+        "coverage": "Both points of the stipulated grid"
+      },
+      "partner 2": {
+        "domain": {
+          "status": "feasible",
+          "witness": {
+            "family": "partner 2",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2"
+            ],
+            "target": "1",
+            "in_region": true
+          }
+        },
+        "cases": 2,
+        "lookup": {
+          "status": "verified",
+          "rule": [
+            {
+              "key": [
+                "2",
+                "2"
+              ],
+              "answer": "1"
+            },
+            {
+              "key": [
+                "4",
+                "4"
+              ],
+              "answer": "2"
+            }
+          ],
+          "minimum_error": "0",
+          "lower_bound": "0",
+          "pair": [
+            {
+              "family": "partner 2",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2"
+              ],
+              "target": "1",
+              "in_region": true
+            },
+            {
+              "family": "partner 2",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2"
+              ],
+              "target": "1",
+              "in_region": true
+            }
+          ]
+        },
+        "region": {
+          "status": "feasible",
+          "witness": {
+            "family": "partner 2",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2"
+            ],
+            "target": "1",
+            "in_region": true
+          },
+          "width": "1",
+          "lower_bound": "1",
+          "endpoints": [
+            {
+              "family": "partner 2",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2"
+              ],
+              "target": "1",
+              "in_region": true
+            },
+            {
+              "family": "partner 2",
+              "case": "4",
+              "reading": [
+                "4",
+                "4"
+              ],
+              "key": [
+                "4",
+                "4"
+              ],
+              "target": "2",
+              "in_region": true
+            }
+          ]
+        },
+        "scope": {
+          "situation": "aligned one flavour",
+          "frame": "one fixed node",
+          "accuracy": "reduced products",
+          "convention": "common scalar normalization",
+          "response": "(DY, SIDIS)",
+          "target": "reference proton f1"
+        },
+        "coverage": "Both points of the stipulated grid"
+      }
+    },
+    "relation": [
+      {
+        "family": "partner 1",
+        "case": "2",
+        "reading": [
+          "2",
+          "2"
+        ],
+        "key": [
+          "2",
+          "2"
+        ],
+        "target": "2",
+        "in_region": true
+      },
+      {
+        "family": "partner 1",
+        "case": "4",
+        "reading": [
+          "4",
+          "4"
+        ],
+        "key": [
+          "4",
+          "4"
+        ],
+        "target": "4",
+        "in_region": true
+      },
+      {
+        "family": "partner 2",
+        "case": "2",
+        "reading": [
+          "2",
+          "2"
+        ],
+        "key": [
+          "2",
+          "2"
+        ],
+        "target": "1",
+        "in_region": true
+      },
+      {
+        "family": "partner 2",
+        "case": "4",
+        "reading": [
+          "4",
+          "4"
+        ],
+        "key": [
+          "4",
+          "4"
+        ],
+        "target": "2",
+        "in_region": true
+      }
+    ],
+    "union": {
+      "domain": {
+        "status": "feasible",
+        "witness": {
+          "family": "partner 1",
+          "case": "2",
+          "reading": [
+            "2",
+            "2"
+          ],
+          "key": [
+            "2",
+            "2"
+          ],
+          "target": "2",
+          "in_region": true
+        }
+      },
+      "cases": 4,
+      "lookup": {
+        "status": "refuted",
+        "rule": null,
+        "minimum_error": "1",
+        "lower_bound": "1",
+        "pair": [
+          {
+            "family": "partner 2",
+            "case": "4",
+            "reading": [
+              "4",
+              "4"
+            ],
+            "key": [
+              "4",
+              "4"
+            ],
+            "target": "2",
+            "in_region": true
+          },
+          {
+            "family": "partner 1",
+            "case": "4",
+            "reading": [
+              "4",
+              "4"
+            ],
+            "key": [
+              "4",
+              "4"
+            ],
+            "target": "4",
+            "in_region": true
+          }
+        ]
+      },
+      "region": {
+        "status": "feasible",
+        "witness": {
+          "family": "partner 1",
+          "case": "2",
+          "reading": [
+            "2",
+            "2"
+          ],
+          "key": [
+            "2",
+            "2"
+          ],
+          "target": "2",
+          "in_region": true
+        },
+        "width": "3",
+        "lower_bound": "3",
+        "endpoints": [
+          {
+            "family": "partner 2",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2"
+            ],
+            "target": "1",
+            "in_region": true
+          },
+          {
+            "family": "partner 1",
+            "case": "4",
+            "reading": [
+              "4",
+              "4"
+            ],
+            "key": [
+              "4",
+              "4"
+            ],
+            "target": "4",
+            "in_region": true
+          }
+        ]
+      }
+    }
+  },
+  "augmented": {
+    "key": "rates and D squared",
+    "region": "all readings",
+    "error": "0",
+    "slope": null,
+    "families": {
+      "partner 1": {
+        "domain": {
+          "status": "feasible",
+          "witness": {
+            "family": "partner 1",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2",
+              "1"
+            ],
+            "target": "2",
+            "in_region": true
+          }
+        },
+        "cases": 2,
+        "lookup": {
+          "status": "verified",
+          "rule": [
+            {
+              "key": [
+                "2",
+                "2",
+                "1"
+              ],
+              "answer": "2"
+            },
+            {
+              "key": [
+                "4",
+                "4",
+                "1"
+              ],
+              "answer": "4"
+            }
+          ],
+          "minimum_error": "0",
+          "lower_bound": "0",
+          "pair": [
+            {
+              "family": "partner 1",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2",
+                "1"
+              ],
+              "target": "2",
+              "in_region": true
+            },
+            {
+              "family": "partner 1",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2",
+                "1"
+              ],
+              "target": "2",
+              "in_region": true
+            }
+          ]
+        },
+        "region": {
+          "status": "feasible",
+          "witness": {
+            "family": "partner 1",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2",
+              "1"
+            ],
+            "target": "2",
+            "in_region": true
+          },
+          "width": "2",
+          "lower_bound": "2",
+          "endpoints": [
+            {
+              "family": "partner 1",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2",
+                "1"
+              ],
+              "target": "2",
+              "in_region": true
+            },
+            {
+              "family": "partner 1",
+              "case": "4",
+              "reading": [
+                "4",
+                "4"
+              ],
+              "key": [
+                "4",
+                "4",
+                "1"
+              ],
+              "target": "4",
+              "in_region": true
+            }
+          ]
+        },
+        "scope": {
+          "situation": "aligned one flavour",
+          "frame": "one fixed node",
+          "accuracy": "reduced products",
+          "convention": "common scalar normalization",
+          "response": "(DY, SIDIS)",
+          "target": "reference proton f1"
+        },
+        "coverage": "Both points of the stipulated grid"
+      },
+      "partner 2": {
+        "domain": {
+          "status": "feasible",
+          "witness": {
+            "family": "partner 2",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2",
+              "4"
+            ],
+            "target": "1",
+            "in_region": true
+          }
+        },
+        "cases": 2,
+        "lookup": {
+          "status": "verified",
+          "rule": [
+            {
+              "key": [
+                "2",
+                "2",
+                "4"
+              ],
+              "answer": "1"
+            },
+            {
+              "key": [
+                "4",
+                "4",
+                "4"
+              ],
+              "answer": "2"
+            }
+          ],
+          "minimum_error": "0",
+          "lower_bound": "0",
+          "pair": [
+            {
+              "family": "partner 2",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2",
+                "4"
+              ],
+              "target": "1",
+              "in_region": true
+            },
+            {
+              "family": "partner 2",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2",
+                "4"
+              ],
+              "target": "1",
+              "in_region": true
+            }
+          ]
+        },
+        "region": {
+          "status": "feasible",
+          "witness": {
+            "family": "partner 2",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2",
+              "4"
+            ],
+            "target": "1",
+            "in_region": true
+          },
+          "width": "1",
+          "lower_bound": "1",
+          "endpoints": [
+            {
+              "family": "partner 2",
+              "case": "2",
+              "reading": [
+                "2",
+                "2"
+              ],
+              "key": [
+                "2",
+                "2",
+                "4"
+              ],
+              "target": "1",
+              "in_region": true
+            },
+            {
+              "family": "partner 2",
+              "case": "4",
+              "reading": [
+                "4",
+                "4"
+              ],
+              "key": [
+                "4",
+                "4",
+                "4"
+              ],
+              "target": "2",
+              "in_region": true
+            }
+          ]
+        },
+        "scope": {
+          "situation": "aligned one flavour",
+          "frame": "one fixed node",
+          "accuracy": "reduced products",
+          "convention": "common scalar normalization",
+          "response": "(DY, SIDIS)",
+          "target": "reference proton f1"
+        },
+        "coverage": "Both points of the stipulated grid"
+      }
+    },
+    "relation": [
+      {
+        "family": "partner 1",
+        "case": "2",
+        "reading": [
+          "2",
+          "2"
+        ],
+        "key": [
+          "2",
+          "2",
+          "1"
+        ],
+        "target": "2",
+        "in_region": true
+      },
+      {
+        "family": "partner 1",
+        "case": "4",
+        "reading": [
+          "4",
+          "4"
+        ],
+        "key": [
+          "4",
+          "4",
+          "1"
+        ],
+        "target": "4",
+        "in_region": true
+      },
+      {
+        "family": "partner 2",
+        "case": "2",
+        "reading": [
+          "2",
+          "2"
+        ],
+        "key": [
+          "2",
+          "2",
+          "4"
+        ],
+        "target": "1",
+        "in_region": true
+      },
+      {
+        "family": "partner 2",
+        "case": "4",
+        "reading": [
+          "4",
+          "4"
+        ],
+        "key": [
+          "4",
+          "4",
+          "4"
+        ],
+        "target": "2",
+        "in_region": true
+      }
+    ],
+    "union": {
+      "domain": {
+        "status": "feasible",
+        "witness": {
+          "family": "partner 1",
+          "case": "2",
+          "reading": [
+            "2",
+            "2"
+          ],
+          "key": [
+            "2",
+            "2",
+            "1"
+          ],
+          "target": "2",
+          "in_region": true
+        }
+      },
+      "cases": 4,
+      "lookup": {
+        "status": "verified",
+        "rule": [
+          {
+            "key": [
+              "2",
+              "2",
+              "1"
+            ],
+            "answer": "2"
+          },
+          {
+            "key": [
+              "4",
+              "4",
+              "1"
+            ],
+            "answer": "4"
+          },
+          {
+            "key": [
+              "2",
+              "2",
+              "4"
+            ],
+            "answer": "1"
+          },
+          {
+            "key": [
+              "4",
+              "4",
+              "4"
+            ],
+            "answer": "2"
+          }
+        ],
+        "minimum_error": "0",
+        "lower_bound": "0",
+        "pair": [
+          {
+            "family": "partner 1",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2",
+              "1"
+            ],
+            "target": "2",
+            "in_region": true
+          },
+          {
+            "family": "partner 1",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2",
+              "1"
+            ],
+            "target": "2",
+            "in_region": true
+          }
+        ]
+      },
+      "region": {
+        "status": "feasible",
+        "witness": {
+          "family": "partner 1",
+          "case": "2",
+          "reading": [
+            "2",
+            "2"
+          ],
+          "key": [
+            "2",
+            "2",
+            "1"
+          ],
+          "target": "2",
+          "in_region": true
+        },
+        "width": "3",
+        "lower_bound": "3",
+        "endpoints": [
+          {
+            "family": "partner 2",
+            "case": "2",
+            "reading": [
+              "2",
+              "2"
+            ],
+            "key": [
+              "2",
+              "2",
+              "4"
+            ],
+            "target": "1",
+            "in_region": true
+          },
+          {
+            "family": "partner 1",
+            "case": "4",
+            "reading": [
+              "4",
+              "4"
+            ],
+            "key": [
+              "4",
+              "4",
+              "1"
+            ],
+            "target": "4",
+            "in_region": true
+          }
+        ]
+      }
+    }
+  }
+}
