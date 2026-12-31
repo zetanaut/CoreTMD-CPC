@@ -1,0 +1,471 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=19mm,columnsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Recoil calculations and checks for the Core TMD and the Typed TMD},pdfauthor={Dustin Keller}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GeV}{\,\mathrm{GeV}}
+
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\twocolumn[{\centering
+{\Large\bfseries Recoil calculations and checks\par}\vspace{5pt}
+{\large Supplement to \emph{The Core TMD and the Typed TMD}\par}\vspace{5pt}
+Dustin Keller \quad Department of Physics, University of Virginia\par\vspace{13pt}}]
+\section{Finite model and targets}
+This supplement gives the calculations for Section~6.6 and
+Tables~4--6 of the article. We use 64 E605 proton--copper bins
+(\href{https://doi.org/10.17182/hepdata.22831.v1}{HEPData,
+Tables 17--21}) with the longitudinal coefficients and
+profile parameters stored in \texttt{CoreTMD}. Appendix~E of
+the article specifies the data, quadrature and seven bases.
+To verify the results, run \texttt{python3 -BS reproduce.py}
+in the extracted S2 archive.
+
+Let $C_I(g,h)$ be the probability of recoil in $I$ for the
+sum of two independent isotropic momenta with densities $g,h$
+normalized in $2\pi k\,dk$. On the seven-knot grid, write
+$C_j(g,h)=g^{\mathsf T}M_j h$ with symmetric matrices for the
+15 bins of width $0.2\GeV$, starting at zero. Use 40, 80 or
+160 radial subdivisions per $0.4\GeV$, with 40 the default.
+With proton profile $g$ and copper-nucleon profile $h$,
+\[
+ y_i=N_{m(i)}S_i\,C_{j(i)}(g,h),\qquad
+ W=\sum_i (y_i-d_i)^2/\sigma_i^2 .
+\]
+Here $m(i)$ labels one of five mass intervals, $N_m$ is
+a fitted normalization, $S_i$ is fixed and $d_i$ is the data
+value. Add $5\%$ of $d_i$ in quadrature to its statistical
+error to obtain $\sigma_i$. The two proton--proton targets
+are $P_q=C_{[0,q)}(g,g)$ and $R(q)=P_q/P_{1.6}$, with
+momenta in GeV. Both omit acceptance and parton luminosities.
+The symmetry in $g,h$ applies to $y_i$ but need not hold
+for these diagnostics.
+
+\paragraph{A continuous ambiguity}
+For Gaussian densities $g_h(k)=e^{-k^2/a_h}/(\pi a_h)$ with
+positive widths, write
+$w=a_p+a_{\rm Cu}$ and $\eta=a_p/w$. Then
+\begin{align*}
+ C_{[l,r)}(g_p,g_{\rm Cu})&=e^{-l^2/w}-e^{-r^2/w},\\
+ P_q&=1-e^{-q^2/(2\eta w)},\qquad R(q)=P_q/P_{1.6}.
+\end{align*}
+An exact compatible spectrum with positive normalizations fixes
+$w$. Divide out $S_i$ and take the ratio of two ordered, disjoint
+bins within a mass interval. Differentiating the exponential
+density in $q_T^2$ shows that the logarithm of the high-to-low
+ratio has derivative
+$(\langle q_T^2\rangle_{\rm high}-\langle q_T^2\rangle_{\rm low})/w^2>0$.
+Each fixed share $0<\eta<1$ thus gives the same set of original
+spectra and a different rule for each target at an interior cut.
+
+At the archived $w=1.94665\GeV^2$ the weighted sum of squared
+residuals is $86.06$ for 64 points, one width and five
+normalizations. As $\eta$ increases from zero to one, $P_1$
+decreases from 1 to about 0.227 and $R(1)$ from 1 to about
+0.470. These are limits. The shares $1/3$ and $1/2$ give
+$(P_1,R(1))=(0.53724,0.62404)$ and $(0.40172,0.54914)$.
+
+\paragraph{An exchanged network pair}
+Throughout, A and B label the assignments $(a,b)$ and $(b,a)$
+of the two stored profiles. T denotes the common fit. The files and fitted scores are given
+in Appendix~E and Table~4 of the article.
+A and B give lower bounds of $0.00081$ for $P_1$
+and $0.01923$ for $R(1)$ on
+the worst-case absolute error of any rule using the original
+spectrum alone. The full range over the network family is unknown.
+The stored A and T have $W/64=0.605$ and $0.920$.
+A rate comparison illustrates how these diagnostics connect
+to a possible measurement. In the same separable model take
+two proton--proton bins at one mass, $[0,0.2)$ and
+$[0.6,0.8)$ in GeV. Write their predicted yields as
+$N^{pp}S_j^{pp}C_j(g_p,g_p)$ and let $L$ be the ratio of
+the first yield to the second. The common normalization
+cancels in $L$. If the positive bin coefficients are the
+same in A and B, they cancel in the comparison
+\[
+ \frac{L_{\rm A}}{L_{\rm B}}=
+ \frac{C_0(a,a)C_3(b,b)}{C_3(a,a)C_0(b,b)}
+ \simeq 5.23 .
+\]
+The finer grids give 5.22 and 5.21. This compares two
+predictions for a binned shape ratio. It depends strongly
+on the central spike and assumes no migration between bins.
+
+\paragraph{Dependence on the error model}
+The difference $W_{\rm T}-W_{\rm A}=20.15$ compares attained
+scores. To test the role of the assumed errors, replace the
+$5\%$ term in Appendix~E of the article by $f d_i$. Hold each
+shape fixed and reoptimize the five mass normalizations by the
+formula in that appendix. The results on the default grid are
+\[
+\begin{array}{c|rrrrr}
+ 100f&0&2.5&5&7.5&10\\\hline
+ W_{\rm A}&58.65&50.54&38.71&29.81&23.44\\
+ W_{\rm T}&84.15&74.63&58.86&45.64&35.72\\
+ W_{\rm T}-W_{\rm A}&25.50&24.09&20.15&15.83&12.28
+\end{array}
+\]
+The ordering persists but the difference changes by a factor of
+two. A further check holds the stored shapes fixed and
+profiles just one normalization across all five masses.
+The best common factors are 1.713 for A and 1.697 for T,
+giving $W=103.01$ and $125.40$. The five independent
+normalizations thus remove substantial information about
+relative rates. Even a score below one per point need not
+indicate a reliable profile. The weights lack a full experimental covariance and the
+extra freedom can absorb missing dynamics, including evolution
+and nuclear effects. These are conditional comparisons with fixed
+shapes. They establish neither a significance for the difference
+nor evidence for different transverse motion in the two nucleons.
+
+\clearpage
+\section{One interpolation between A and B}
+Let $a,b$ be the two normalized profiles of A. Keep its five
+mass normalizations fixed. The parameter $t\in[0,1]$ specifies
+the interpolation of the \emph{profiles} on the radial grid,
+\[
+ g_p=(1-t)a+tb,\qquad g_{\rm Cu}=ta+(1-t)b .
+\]
+This selects a one-dimensional family in the space of
+positive knot profiles. Every member can be realized by the
+network with unrestricted weights (Section~3 below).
+The script divides each rationalized endpoint by its exact radial mass before mixing. The endpoints are A and B. These profiles have $a(0)>b(0)$,
+so the ordering $g_p(0)\ge g_{\rm Cu}(0)$ selects the first
+half of the path. The opposite ordering selects the second.
+Neither ordering is inferred from the proton--copper data.
+
+Put $s=t(1-t)$. Symmetry and bilinearity give
+$y(t)=y(0)+sD$, where $D=y_{aa}+y_{bb}-2y(0)$ and the
+subscripts specify only the shapes in the model above.
+Using the weighted squared residual $W$ of
+Appendix~E of the article gives
+\begin{gather*}
+ W(t)-W(0)=2sA_1+s^2 A_2,\\
+ A_1=\sum_i\frac{(y_i(0)-d_i)D_i}{\sigma_i^2},\qquad
+ A_2=\sum_i\frac{D_i^2}{\sigma_i^2}.
+\end{gather*}
+As in the article, the coefficients are $A_1\simeq3.171$ and
+$A_2\simeq3179.71$ on the default grid. Since both are positive,
+each half has a unique $t$ at every attainable response. The two halves
+give the same set of responses because $s$ is unchanged
+under $t\mapsto1-t$.
+
+For illustration impose $W(t)\le W(0)+4$. This is a diagnostic
+budget with no confidence interpretation. Solving the quadratic
+leaves $[0,t_*]$ and $[1-t_*,1]$, where $t_*\simeq0.03576$.
+The two ranges in each column are disjoint on this path,
+with endpoints rounded to five decimals,
+\begin{equation}\label{eq:windows}
+ \begin{array}{c|cc}
+ t&P_1&R(1)\\\hline
+ [0,t_*]&[0.39137,0.39194]&[0.57271,0.57364]\\
+ {[1-t_*,1]}&[0.38975,0.39043]&[0.53517,0.53699].
+ \end{array}
+\end{equation}
+For the $P_1$ column, let $p_{uv}=C_{[0,1)}(u,v)$ for
+$u,v\in\{a,b\}$. The proton profile at $t$ gives
+\[
+ P_1(t)=(1-t)^2p_{aa}+2t(1-t)p_{ab}+t^2p_{bb}.
+\]
+Here $p_{ab}\simeq0.39961$ and $p_{ab}>p_{aa}>p_{bb}$.
+The maximum occurs outside the accepted intervals at
+\[
+ t=\frac{p_{ab}-p_{aa}}{2p_{ab}-p_{aa}-p_{bb}}\simeq0.455 .
+\]
+The gap between the two ranges is $p_{aa}-P_1(1-t_*)$.
+At a \emph{common prediction}, however, for $t\le t_*$,
+\[
+ P_1(t)-P_1(1-t)=(1-2t)(p_{aa}-p_{bb}).
+\]
+The minimum of this difference is larger because the closest
+endpoints in the $P_1$ column have different proton--copper spectra.
+
+To verify that no intermediate extremum is missed, expand the
+numerator and denominator of $R(1)$ in the three pairings
+$aa,ab,bb$. Their individual fractions are respectively
+$0.57364$, $0.56143$ and $0.53517$. Their weights in the
+average are the positive denominators multiplied by
+$(1-t)^2,2t(1-t),t^2$. Both successive weight ratios increase
+with $t$ on the interior. The average therefore decreases
+strictly, as can also be seen by differentiating pairwise.
+
+A report from either ordering alone would show a narrow range.
+Pooling the endpoints into one interval would include values
+that neither ordering admits. The script \path{accepted.py}
+bounds $t_*$ by bisection on rationalized inputs and checks
+the two ranges. Each accepted pair $t,1-t$ is precisely a label exchange.
+For $R(1)$ the closest endpoints also give the same
+spectrum. Table~5 of the article compares these two notions of
+separation with a separate $W(0)+4$ cut on each grid. On the
+default grid any single estimate from the original bins has
+absolute error greater than $0.00075$ for $P_1$ or $0.01786$
+for $R(1)$ on at least one member of each accepted pair,
+applying the bound separately to each target. The ranges refer
+only to this path with fixed normalizations.
+
+\paragraph{Conditioning}
+For the numerical conditioning use the first six densities per
+profile in $\mathrm{GeV}^{-2}$, fixing the seventh by normalization,
+and natural logarithms of the five $N_m$. Differentiate the
+weighted predictions $y_i/\sigma_i$. At A on the default grid
+the extreme singular values are about $632$ and $0.00834$.
+Thus exact local distinguishability can coexist with weak
+sensitivity in these coordinates. The condition number depends
+on units and weights. Neither the rank nor this condition number
+tests equality of predictions at separated points.
+
+\section{Changing the comparison}
+\paragraph{A choice of cut}
+Suppose a model target can be supplied with absolute error at most
+$\epsilon$. Two predictions a distance $d$ apart have disjoint
+error intervals exactly when $d>2\epsilon$. Among the seven cuts in Fig.~10 of the article, the largest gap
+for A and B is at $0.4\GeV$ for either target. For the two
+Gaussian shares it is at $1.2\GeV$ for $P_q$ and $1\GeV$ for
+$R(q)$. Maximizing the smaller of the two within-family gaps
+selects $0.6\GeV$ for $P_q$ (gaps $0.07341$ and $0.08234$)
+and $0.8\GeV$ for $R(q)$ ($0.06919$ and $0.08002$). At
+$\epsilon=0.02$ either choice separates its two specified
+pairs given their family. Neither separates all four assignments.
+At the respective cuts A and the Gaussian with $\eta=1/3$
+differ by only $0.00035$ and $0.00431$. Experimental design
+requires rates, resolution, correlations and a broader set
+of alternatives.
+
+\paragraph{Leaving the chosen interpolation}
+Even the original network family admits a different conclusion.
+Keep all five mass factors of A fixed. In \path{stress.py}
+we give four additional positive profile pairs. Each pair
+has its larger central value on the proton and has an exchange
+with exactly the same 64 rates. Write $\Delta$ for its target
+minus that of its exchange. On the default grid the signed
+gaps in percentage points are
+\[
+\begin{array}{c|rrr}
+ & W &100\Delta P_1&100\Delta R(1)\\\hline
+ {\rm A}&38.705&0.16&3.85\\
+ 1&39.000&-3.75&-1.44\\
+ 2&40.265&-7.55&-1.30\\
+ 3&42.301&42.71&48.60\\
+ 4&39.000&10.59&17.42
+\end{array}
+\]
+These are witnesses, not bounds on the largest gaps.
+
+The straight lines in knot space from A to pairs 1 and 4
+stay within $0.30$ of the original score on all three grids.
+The line to pair 2 stays within $1.60$. These upper bounds
+follow from the quartic Bernstein coefficients of $W$ derived below. The network can realize every point of
+the lines. Along the first one, both signed gaps reverse
+while the central ordering stays strict. By continuity each
+gap vanishes somewhere, possibly at different points. Thus
+the ranges for opposite orderings \emph{overlap} for each
+target in the larger family even under the smaller budget.
+This does not assert that the two orderings are connected.
+
+On the default grid, pair 4 gives lower bounds of 5.29
+and 8.71 percentage points on the two worst-case errors
+even with a budget of 0.30. With the original four-unit
+budget, pair 3 raises these bounds to 21.35 and 24.29.
+Its two profiles carry about 15\% and 4\% of their
+normalization in the last knot basis function. It tests the unrestricted
+architecture, with no claim of plausibility or of an accepted
+path to A.
+Pair 2 undermines both proposed cuts. On the default grid
+$|\Delta P_{0.6}|$ and $|\Delta R(0.8)|$ are each below
+$10^{-7}$ in fractions, and below $6\times10^{-5}$ on both
+finer grids. These comparisons use the same two diagnostics
+and architecture. The collection of permitted inputs changes.
+
+\paragraph{Which profiles the network admits}
+In real arithmetic every strictly positive normalized vector
+of seven knots is attainable. Use six hidden units with a
+common nonzero slope $\kappa$ and distinct centers $m_j$, two
+unused units and an output bias. Put $\xi=e^{2\kappa r}$ and
+$c_j=e^{2\kappa m_j}$. Then
+\[
+ \tanh(\kappa(r-m_j))=1-2c_j/(\xi+c_j).
+\]
+A linear combination of these six functions and a constant
+vanishing at the seven knots has, over the common denominator
+$\prod_j(\xi+c_j)$, a polynomial numerator of degree at most six
+with seven distinct roots. The numerator vanishes. Taking
+residues gives zero for all six coefficients and then the
+constant. Hence the interpolation matrix is invertible.
+For desired knots $v_i>0$ interpolate
+$\ln(\exp(\Lambda v_i)-1)$ with $\Lambda>0$ large enough to clear the
+activation floor. Normalization cancels $\Lambda$. A continuous
+positive path on a compact interval permits one common $\Lambda$
+and continuous output weights. This need not reproduce the
+particular hidden weights of the trained endpoints.
+
+In \path{stress.py} four positive examples are specified by
+the relative masses of the seven linear basis functions on
+the default grid. Divide each fraction by the integral of
+its basis function. Use slope 5 and centers $0.2,0.6,\ldots,2.2$
+in GeV units. Solve the seven interpolation equations once,
+evaluate the network with those weights on all three grids,
+and normalize the rationalized knots with the corresponding
+radial weights. The paths interpolate those knots with fixed
+mass normalizations. For a fixed bin $j$ let
+$Q_{uv}=C_j(g_u,h_v)$ pair the proton profile from endpoint
+$u$ with the copper profile from endpoint $v$, where
+$u,v\in\{0,1\}$. The quadratic Bernstein coefficients are
+$Q_{00},(Q_{01}+Q_{10})/2,Q_{11}$. Subtract data and divide
+by the errors after including the known factors. For residual
+coefficients $r_{ik}$ the quartic coefficients of $W$ are
+\[
+ \gamma_j=\sum_i\sum_{k+l=j}
+ \frac{\binom{2}{k}\binom{2}{l}}{\binom{4}{j}}r_{ik}r_{il}.
+\]
+Their maximum bounds $W$ because the basis functions are
+nonnegative and sum to one. The four pairs are explicit
+inputs selected to test signs, cut sensitivity and large
+differences. Numerical search supplied the vector $\lambda$ used
+below. The verification needs only its tabulated entries,
+the archived data and the rationalized bin matrices.
+
+\section{Bounds for common profiles}
+The score at T alone cannot exclude a better common fit.
+For the finite seven-knot operator we can, however, exclude
+the entire common-profile family from the four-unit budget.
+Keep $d_i$ and $y_i$ for data and predictions as in Section~1.
+Scale each bin by its error,
+\[
+ \widehat d_i=d_i/\sigma_i,\qquad
+ \widehat y_i=y_i/\sigma_i,\qquad \ell_i=S_i/\sigma_i .
+\]
+For any common knot vector $g_m$ in mass group $m$ and
+any $N_m\ge0$,
+\[
+ \widehat y_i=N_m\ell_i\,g_m^{\mathsf T}M_{j(i)}g_m,\qquad i\in m .
+\]
+Form $\lambda$ from the 64 integers in \texttt{COUNTS} in
+\path{stress.py} by dividing each by $10^6$. For each mass
+group and on all three grids,
+\[
+ H_m=\sum_{i\in m}\lambda_i\ell_i M_{j(i)}\succeq0 .
+\]
+Consequently $\lambda^{\mathsf T}\widehat y\ge0$. Completing
+the square gives
+\[
+ W=\|\widehat y-\widehat d\|^2
+ \ge -2\lambda^{\mathsf T}\widehat d-\|\lambda\|^2>43.231 .
+\]
+The script verifies symmetry and strictly positive pivots in
+an exact rational $LDL^{\mathsf T}$ decomposition of all 15
+matrices. The bound exceeds $W_{\rm A}+4$ on each grid even
+when the common profile can vary between mass groups.
+Requiring the same shape across masses, as in T, sharpens
+the bound to $W>57.883$ (proof below). Thus the infimum
+for T exceeds that of the separate seven-knot model by more
+than $19.17$ on the default grid, using the attained score
+of A alone. No optimizer convergence assumption is needed.
+This result does not force a separation between exchanged solutions.
+Two vectors can exchange without ever being equal. The bound
+depends on the specified operator and weights, and need not
+apply to other transverse bases.
+
+\paragraph{A stronger bound with one shape across masses}
+Take the positive 15-vector $V$ given by \texttt{CURVE} in
+\path{stress.py}. Fit the five normalizations to the scaled
+data using this spectrum to form a reference prediction
+$z_i=N_{m(i)}^0\ell_i V_{j(i)}$. It need not be a feasible
+convolution. For any common shape used across all masses,
+$\widehat y_i/z_i$ factors as a mass term times a bin term.
+All observed rectangular minors of these ratios vanish.
+
+Use the fourth mass interval as reference, with all 15 bins.
+In each other mass group $m$ take
+\[
+ \alpha_i=z_i(\widehat d_i-z_i),\qquad
+ \omega_i=z_i^2/\sum_{k\in m}z_k^2 .
+\]
+For $i<k$ in this group let $i',k'$ denote the corresponding
+bins in the reference group. Put
+$\beta_{ik}=\alpha_i\omega_k-\alpha_k\omega_i$.
+In an initially zero symmetric matrix $J$ enter
+\[
+ J_{ik'}=J_{k'i}=\frac{\beta_{ik}}{z_i z_{k'}},\quad
+ J_{ki'}=J_{i'k}=-\frac{\beta_{ik}}{z_k z_{i'}} .
+\]
+Each contribution to $\widehat y^{\mathsf T}J\widehat y$
+is twice $\beta_{ik}$ times a vanishing minor. The same
+holds at $z$. The script checks $\|J\|_\infty<1$ (maximum
+absolute row sum), so $I+J$ is positive definite. It also checks
+that $\rho=(I+J)z-\widehat d$ vanishes outside the reference
+mass and $\rho^{\mathsf T}z=0$. Writing $\mathcal W(x)=\|x-\widehat d\|^2$
+for a scaled spectrum $x$, we obtain
+\[
+ \begin{aligned}
+ \mathcal W(\widehat y)-\mathcal W(z)
+ &= (\widehat y-z)^{\mathsf T}(I+J)(\widehat y-z)\\
+ &\quad+2\rho^{\mathsf T}\widehat y .
+ \end{aligned}
+\]
+For the first reference bin $i_0$ put
+$\tilde\rho=\rho+10^{-5}e_{i_0}$. Exact elimination gives positive
+pivots for $\sum_i\tilde\rho_i\ell_i M_{j(i)}$ on each grid.
+Thus $\tilde\rho^{\mathsf T}\widehat y\ge0$ for every tied
+shape with nonnegative mass factors. If $\mathcal W(\widehat y)<60$,
+then $\widehat y_{i_0}<8+\sqrt{60}<16$, since $\widehat d_{i_0}<8$.
+It follows that $\mathcal W(\widehat y)\ge \mathcal W(z)-32\times10^{-5}>57.883$.
+For $\mathcal W(\widehat y)\ge60$ the bound is immediate. The 15 integers
+and rationalized inputs suffice to check every inequality.
+
+\section{Smooth refits and continuous exchange}
+The optional script \path{refit.py} uses SLSQP with analytic
+gradients of the profiled objective $W/100$. Use 24 uniform
+Dirichlet starts per fit (NumPy seed 50), a limit of 500
+iterations and tolerance $10^{-13}$. Keep the best converged
+feasible solution. Different starts can reach different
+stationary values. There is no global optimality claim.
+With 80 and 160 subdivisions per interval the refitted
+$\Delta W$ in the cubic family is $2.08$ and $2.10$.
+For the exponential family it is $0.72$ and $0.73$.
+These checks vary the quadrature, holding the choice of
+generators fixed.
+
+The standard-library replay starts from stored mixture weights
+and recomputes the angular integrals and mass normalizations.
+For each bin it rationalizes one symmetric matrix of
+contractions of the basis functions and normalizes the
+rational mixture weights exactly. For the two paths through T
+it uses the same matrix for all six pairings of the three
+profiles and multiplies the Bernstein polynomials
+for the mass and two profiles. Squaring and summing the
+standardized residuals and subdividing at the midpoint four
+times gives the coefficient bounds in Section~6.6 of the article.
+The bounds concern the specified finite calculation.
+
+For the cubic taper and tapered exponential families,
+let $\mathcal L$ be the line from the fitted separate pair to its common
+fit, interpolating both profiles and all five fitted normalizations.
+The reverse line with the legs exchanged has exactly the same
+scores by symmetry. Write $U_{\rm path}$ for the largest Bernstein
+coefficient of $W-W_{\rm S}$ after subdivision. Then
+\[
+ W_{\rm T}-W_{\rm S}\ \le\ \max_{\mathcal L}(W-W_{\rm S})\ \le\ U_{\rm path}.
+\]
+The first inequality uses the common endpoint. The second
+uses the convex hull property on each subinterval. On the
+reference grid the rounded values are
+\[
+\begin{array}{lrr}
+ & W_{\rm T}-W_{\rm S} & U_{\rm path}\\\hline
+ \text{Cubic} & 2.03601086217 & 2.10903668010\\
+ \text{Exponential} & 0.70974048259 & 0.70974048273
+\end{array}
+\]
+For the exponentials both entries round to $0.71$ at the
+precision of Table~6. The bound is strictly less than
+$0.709741$. The script checks the ordering and upper limits
+in rational arithmetic before reporting decimal values.
+These are checks of the discrete model on the default grid.
+The allowance of four units is relative to the separate fit
+of the same family and has no confidence interpretation.
+\end{document}
