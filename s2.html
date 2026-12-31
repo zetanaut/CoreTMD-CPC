@@ -20,7 +20,7 @@
 </div></header>
 <main id="content" class="wrap">
 <div class="lead"><div class="eyebrow">Supplement S2 &nbsp; / &nbsp; The Core TMD and the Typed TMD</div>
-<h1>Reproducible calculations</h1><p>Try the examples with the supplied inputs, then explore how a change of convention or a restriction on the fitted shapes affects the result.</p></div>
+<h1>Reproducible calculations</h1><p>Start with the supplied fit parameters. Compare individual members with the mean row, then test which predictions survive a change of shape or convention.</p></div>
 <div class="layout">
 <aside><div class="eyebrow">On this page</div><nav aria-label="Section index"><a href="#start"><small>01</small><span>First run</span></a>
 <a href="#s1"><small>02</small><span>Recoil calculations</span></a>
@@ -36,16 +36,20 @@
 <code>CoreTMD_CPC_Reproduction</code>. All commands on this page run inside that directory.</div>
 <p>Run this command in the directory containing <code>reproduce.py</code>. All examples work offline with Python 3.9 or later and the standard library.</p>
 <pre class="sh"><code>python3 -BS reproduce.py</code></pre>
-<p>The program runs the tests, compares the results with the supplied values and regenerates the sources for Figures 9 and 10. It repeats the recoil calculation on three grids. Look for <code>All checks passed.</code> at the end.</p>
+<p>First look for the Section 5 results. At x = 0.1 and b = 1 GeV⁻¹ the ART23 NNPDF mean parameter row gives a sharing error of 0.84%. For 241 of the 300 members the error exceeds 10%. These are errors in representing two fitted profiles with one function. They do not measure the quality of a cross-section fit.</p>
+<p>The next lines give the two bounds in Eq. (27) and the MAP22 contrast. The joint contrast vanishes to numerical precision because all radii share one quadratic coefficient. Treating the radii independently gives a spurious standard deviation of 0.0162.</p>
+<p>The program also runs all five Python listings, checks the stored results and regenerates the sources for Figures 9 and 10. It repeats the recoil calculation on three grids. Look for <code>All checks passed.</code> at the end.</p>
 </section><section id="s1" class="chapter">
 <h2><span>02</span>Recoil calculations</h2>
 <p><a href="s1.html">Supplement S1</a> follows the E605 example. Sections 1 and 2 compare the fraction below a recoil cut with the fraction conditional on recoil below 1.6 GeV. Sections 3 and 4 examine which profiles a network can represent and bound the score for a common knot profile. Section 5 compares the cost of a common fit with the largest cost along a path between the two assignments. The program <code>regularity.py</code> checks the path bounds with rational arithmetic after quadrature.</p>
 </section><section id="commands" class="chapter">
 <h2><span>03</span>Inspect or change a calculation</h2>
 <p>To explore one result, run the first two lines below in a POSIX shell to unpack the software and set the import path. Then run the calculation of interest. The extracted package includes a Python reference, sample inputs and expected results.</p>
-<pre class="sh"><code>python3 -m zipfile -e CoreTMD-0.4.0rc2.zip .
-export PYTHONPATH=&quot;$PWD/CoreTMD-0.4.0rc2&quot;
-python3 -BS -m coretmd affine CoreTMD-0.4.0rc2/examples/affine.json
+<pre class="sh"><code>python3 -m zipfile -e CoreTMD-0.4.0.zip .
+export PYTHONPATH=&quot;$PWD/CoreTMD-0.4.0&quot;
+python3 -BS -m coretmd profile
+python3 -BS -m coretmd affine CoreTMD-0.4.0/examples/affine.json
+python3 -BS kinematics.py
 python3 -BS products.py
 python3 -BS regularity.py
 python3 -BS pairing.py
@@ -59,7 +63,7 @@ python3 -BS diagnostics.py --figure &lt; diagnostics.json &gt; rebuilt/profiles.
 python3 -BS -m coretmd recoil | python3 -BS figure.py &gt; rebuilt/plot.tex
 cmp rebuilt/profiles.tex profiles.tex
 cmp rebuilt/plot.tex plot.tex</code></pre>
-<p>The programs print their results as JSON. If the spin calculation finds equal favored and disfavored amplitudes, it reports which combination of transversities the data leave undetermined.</p>
+<p>The numerical programs print their results as JSON. If the spin calculation finds equal favored and disfavored amplitudes, it reports which combination of transversities the data leave undetermined.</p>
 <p>The last five commands regenerate the two drawings in <code>rebuilt/</code> and compare them with the supplied TeX files. A successful <code>cmp</code> prints nothing.</p>
 </section><section id="index" class="chapter">
 <h2><span>04</span>What each program computes</h2><div class="scroll"><table class="scripts">
@@ -71,8 +75,16 @@ cmp rebuilt/plot.tex plot.tex</code></pre>
 </thead>
 <tbody>
 <tr>
+<td><code id="profile">coretmd profile</code></td>
+<td>Section 5. Calculate member and mean-row errors, the free-normalization bounds and fixed-shape errors, and the kernel contrast. The separate fixed-normalization example serves as a numerical check.</td>
+</tr>
+<tr>
 <td><code>coretmd affine</code></td>
 <td>Section 6.4 and Theorem 17. Fixed-ratio log predictions and unequal kernels. The package tests also recover the contrast from a single family and check empty overlaps.</td>
+</tr>
+<tr>
+<td><code id="kinematics">kinematics.py</code></td>
+<td>Section 3.7. Calculate the fixed inelasticity and SIDIS scale for the given beam energies.</td>
 </tr>
 <tr>
 <td><code id="products">products.py</code></td>
@@ -112,11 +124,12 @@ cmp rebuilt/plot.tex plot.tex</code></pre>
 </tr>
 <tr>
 <td><code>*.json</code></td>
-<td>Reference results for the eight scripts. <code>timings.json</code> additionally records the measured times for Table 8.</td>
+<td>Reference results for the calculations. <code>timings.json</code> additionally records the measured times for Table 8.</td>
 </tr>
 </tbody>
 </table></div></section><section id="precision" class="chapter">
 <h2><span>05</span>Precision and inputs</h2>
+<p>The profile inputs are four small tables in <code>CoreTMD-0.4.0/coretmd/data/</code>. The package's <code>DATA.md</code> lists the source files and field selections. For an optional cross-check run <code>python3 -BS prepare_profiles.py --output fresh</code> from this directory to regenerate the tables from the published archives. With local copies add <code>--directory PATH</code>. The offline calculation never downloads files.</p>
 <p>In <code>pooled_bound</code> in <code>stress.py</code>, the local variables <code>t</code>, <code>p</code>, <code>B</code> and <code>y</code> correspond to the scaled data, reference prediction z, matrix J and auxiliary vector ρ in S1 §4, respectively.</p>
 <p>The recoil calculation uses floating-point arithmetic for the radial integration and network activation. After rationalization, it compares the two finite contractions exactly. The timing measurements used an Apple M3 with CPython 3.9.23. The tests compare numerical results independently of run time.</p>
 <p>The numerical comparisons use these tolerances.</p>
@@ -134,6 +147,6 @@ cmp rebuilt/plot.tex plot.tex</code></pre>
 <p>Compare with <code>refits.json</code>. Each grid (40, 80 or 160 subdivisions) has seven shape families. For each family the two-profile and common-profile fits separately use 24 Dirichlet starts, seed 50, SLSQP with analytic gradients and profiled mass normalizations. Successful starts, scores and retained mixtures are recorded. Only the best attained values are reported. Libraries and machines may change the selected minimum, especially for nearly tied solutions. This does not retrain the archived neural networks. To check new mixtures, use a separate copy of the directory, replace its <code>refits.json</code> with the new output and run <code>python3 -BS regularity.py</code> there.</p>
 </section><p class="next"><a href="s1.html">S1 · Recoil calculations and checks →</a></p></article>
 </div></main>
-<footer><div class="wrap bottom"><span>Dustin Keller · University of Virginia</span><span>CoreTMD 0.4.0rc2</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap bottom"><span>Dustin Keller · University of Virginia</span><span>CoreTMD 0.4.0</span><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>
