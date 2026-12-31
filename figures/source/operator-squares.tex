@@ -1,0 +1,16 @@
+\begin{tikzpicture}[baseline=(current bounding box.center),
+  >={Stealth[length=1.9mm,width=1.3mm]},every node/.style={inner sep=2pt}]
+\node (tq) at (0,1.4) {$T_Q$};
+\node (mq) at (2.55,1.4) {$\mathcal V_Q$};
+\node (aq) at (5.10,1.4) {$\mathcal I_Q$};
+\node (tp) at (0,0) {$T_P$};
+\node (mp) at (2.55,0) {$\mathcal V_P$};
+\node (ap) at (5.10,0) {$\mathcal I_P$};
+\draw[->,ctblue] (tq) -- node[above] {$q_Q$} (mq);
+\draw[->,ctblue] (mq) -- node[above] {$i_Q$} (aq);
+\draw[->,ctblue] (tp) -- node[below] {$q_P$} (mp);
+\draw[->,ctblue] (mp) -- node[below] {$i_P$} (ap);
+\draw[->,ctteal] (tq) -- node[left] {$\ell$} (tp);
+\draw[->,ctrust,dashed] (mq) -- node[right] {$\rho$} (mp);
+\draw[->,ctblue] (aq) -- node[right] {$g^*$} (ap);
+\end{tikzpicture}

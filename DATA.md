@@ -1,4 +1,18 @@
-# Recoil example and provenance
+# Numerical inputs and sources
+
+## Published parameter comparisons
+
+The [ART23 analysis](https://doi.org/10.1007/JHEP05(2024)036) by Moos, Scimemi, Vladimirov and Zurita supplies the residual and evolution formulas. The two sources are [ART23_MSHT20.rep and ART23_NNPDF.rep](https://github.com/VladimirovAlexey/artemide-public/tree/3dabbdeaae2904e390861ffb3e312152cda4012e/Models/ART23/Replica-files). Field numbers below start at one. Row 0 is the mean parameter vector. Use members 1–1000 and 1–300 respectively for sample statistics.
+
+- `coretmd/data/art_nodes.csv` contains the inverse lengths in GeV at x = 0.1, computed as 0.9 times the first endpoint plus 0.1 times the second. Fields 6–7 give the up pair and 8–9 the down pair.
+- `art_means.csv` gives the four endpoints of each row 0 for the sensitivity check.
+- `art_pairs.csv` retains the two pairs of positive MSHT20 members with identical PDF index, B_NP and perturbative scale multiplier (fields 18, 2 and 5 at file precision). The table gives B_NP, second-minus-first differences of fields 3–4 and the up endpoints for each member. The equality of the three identifiers is the selection rule. It implies no equality of measured yields.
+
+For the [MAP22 analysis](https://doi.org/10.1007/JHEP10(2022)127) by Bacchetta et al., read the first value of each vector under Parameters in [MAP22_N3LL](https://github.com/MapCollaboration/NangaParbat-Legacy/blob/340fd2f6db262560adacbcaf10ea475e6922d73b/FitResults/MAP22_N3LL/Report/Parameters.yaml). The table `map_curves.csv` stores the resulting coefficients −g₂²/2 in GeV² for the 250 members. Each coefficient is used at all three radii. The separate central fit is excluded.
+
+The four tables are sufficient for these diagnostics only. To regenerate them from the original sources, run `python3 -BS calculations/prepare_profiles.py --output fresh` from the repository root. Add `--directory PATH` to read local copies of the three files. The script verifies the version of each input before extracting values. In the S2 folder the script sits next to `reproduce.py`. Cite the original analyses when using their results.
+
+## E605 recoil example
 
 The E605 example tests whether two assignments of transverse profiles give the same predictions in the measured bins. The calculation uses stored longitudinal coefficients, network parameters and normalizations. You can repeat it without fitting a new distribution.
 

@@ -38,3 +38,9 @@ Theorem 5 drops the separate species projections. Write the sums as $Y=F^{\maths
 For the aligned annihilation weights $C=\lambda W^{\mathsf T}V^{-1}W$, Theorem 6 requires full **species** rank of Y for recovery of the whole annihilation matrix. Solve $YX=S$ and compute $A=\lambda S^{\mathsf T}X$. In the [summed calculation](../../calculations/structure.json) the third row of Y is the sum of the first two. The first two rows are independent, so this singular 3 × 3 matrix has rank two, enough for the two species. [summed_channels](../../calculations/structure.py) obtains A with rows (6,8) and (8,8) and checks it against direct evaluation.
 
 The hypotheses concern complete matrix entries at one resolved radius. A few binned cross sections need a separate analysis.
+
+## Check the scales before combining reactions
+
+Run `python3 -BS tools/run.py kinematics`. At leading power with a common quark kernel the alignment condition fixes SIDIS inelasticity to $y=\sqrt{s_{\rm DY}}Q_A/s_{\ell N}$. For 38.8 GeV and 10.58 GeV, the product is about 411 GeV². The fixed-target examples require y above one. At [electron–proton energies](https://eic.jlab.org/Parameters/index.html) of 28.6 and 140.7 GeV the values are about 0.50 and 0.021. At x = 0.1 both give a SIDIS scale of 6.4 GeV.
+
+This is an energy check. Using the E605 collision energy does not turn proton–copper data into a common-hadron matrix. Acceptance, common weights, resolution and rank still need separate checks. To try another energy, use [coverage](../../calculations/kinematics.py).

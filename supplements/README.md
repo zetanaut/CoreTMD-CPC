@@ -22,4 +22,6 @@ Extract the ZIP, open the `CoreTMD_CPC_Reproduction` directory in a terminal and
 python3 -BS reproduce.py
 ```
 
+For the member counts, the free-normalization bounds and the joint kernel contrast, see the [profile walkthrough](../guides/profiles/README.md).
+
 The calculation uses Python 3.9 or later and the standard library. If you have the full repository, you can also [run one calculation](../tools/README.md) or [rebuild the figures](../figures/README.md).

@@ -1,4 +1,4 @@
-"""Finite checks for the SIDIS to DY example. Run with CoreTMD 0.4.0rc2.
+"""Finite checks for the SIDIS to DY example. Run with CoreTMD 0.4.0.
 
 The grid is exhaustive only for the listed test inputs. The article proves
 bounds on the continuous squares. All values here are exact fractions.

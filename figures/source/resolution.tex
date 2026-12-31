@@ -1,0 +1,12 @@
+\begin{tikzpicture}[baseline=(current bounding box.center),
+  >={Stealth[length=1.7mm]},every node/.style={inner sep=2pt}]
+\node (inputs) at (0,0) {$A$};
+\node (resolved) at (2.45,0) {$\mathsf{R}[A]$};
+\node (bins) at (5.0,0) {$O[A]$};
+\node (goal) at (2.45,-1.35) {$J[A]$};
+\draw[->,ctblue] (inputs) -- node[above] {$\mathsf{R}$} (resolved);
+\draw[->,ctblue] (resolved) -- node[above] {$\mathsf{M}$} (bins);
+\draw[->,ctblue] (inputs) -- node[below left] {$J$} (goal);
+\draw[->,dashed,ctrust] (resolved) -- node[left] {$j$} (goal);
+\draw[->,dashed,ctrust] (bins) -- node[below right] {$k$} (goal);
+\end{tikzpicture}

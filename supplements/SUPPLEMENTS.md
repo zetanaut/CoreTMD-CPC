@@ -10,4 +10,4 @@ Supplementary material by Dustin Keller
 python3 -BS reproduce.py
 ```
 
-The program checks the predictions using the supplied coefficients and fitted shapes. To change the inputs or repeat the optimization, follow the README in that directory.
+The program reports the memberwise profile errors, the bounds in Eq. (27) and the joint kernel contrast, then checks the recoil predictions using the supplied coefficients and fitted shapes. To change the inputs or repeat the optimization, follow the README in that directory.

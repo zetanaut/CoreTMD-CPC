@@ -10,8 +10,8 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-CODE = "CoreTMD-0.4.0rc2"
-CODE_HASH = "611aaca8d2343034f92e221b925efe0fb16ae618df6a6151a27df0e6fc88ee1f"
+CODE = "CoreTMD-0.4.0"
+CODE_HASH = "d7f90e7e987057c690b110a87d037f2a82da1d13c9794fc6575bb234d748f368"
 
 
 def check(condition, what):
@@ -79,6 +79,32 @@ def compare_numbers(out, ref):
     verify(out, ref)
 
 
+def report_profiles(run, src):
+    out = json.loads(run("-m", "coretmd", "profile"))
+    compare_numbers(out, json.loads((src / "expected" / "profile.json").read_text()))
+    for label, p in out["ART23"].items():
+        med = ", ".join(f"{p['median_by_b'][b]:.1%}" for b in ("0.5", "1", "2"))
+        if label == "NNPDF":
+            label = "NNPDF3.1"
+        print(f"ART23 {label}, x=0.1: median errors at b=0.5,1,2: {med}")
+        print(f"  b=1: row 0 {p['row_zero']:.2%}, above 10% "
+              f"{p['above_10_percent']}/{p['members']}, u larger in {p['up_profile_larger']}")
+        if label == "MSHT20":
+            print(f"  row 0 with d2 set to u2: {p['row_zero_with_d2_equal_u2']:.2%}")
+    for p in out["free_normalization"]:
+        # As in the paper, round the guaranteed percentage down.
+        bound = math.floor(10000*p['lower_bound'])/10000
+        print(f"Eq. (27), {p['first']} to {p['second']}: shift {p['shift']:.4f}, "
+              f"lower bound {bound:.2%}, fixed shape {p['fixed_shape_error']:.1%}")
+    k = out["MAP22"]
+    check(k["max_abs_contrast"] < 1e-14, "Quadratic contrast")
+    print(f"MAP22, {k['members']} members, marginal SDs:", *(f"{v:.4f}" for v in k["sd"]))
+    print(f"  joint contrast SD {k['joint_sd']:.4f}, independent SD {k['independent_sd']:.4f}")
+    for name in ("assemble", "closure", "transport", "inference", "rates"):
+        run(str(src / "walkthroughs" / (name+".py")))
+    print("Parameter comparisons and five Python listings passed.", flush=True)
+
+
 def main():
     check(sys.version_info >= (3, 9), "Requires Python 3.9 or later")
     for line in (ROOT / "SHA256SUMS").read_text(encoding="ascii").splitlines():
@@ -96,6 +122,12 @@ def main():
             return subprocess.run([sys.executable, "-BS", *args], cwd=src, env=env,
                                   input=data, stdout=subprocess.PIPE, check=True).stdout
         run("-m", "unittest", "discover", "-s", "tests")
+        report_profiles(run, src)
+        kinematics = json.loads(run(str(ROOT / "kinematics.py")))
+        compare_numbers(kinematics, json.loads((ROOT / "kinematics.json").read_text()))
+        y = kinematics["y_ep"]
+        print(f"SIDIS: Q = {kinematics['Q_S_GeV']:.1f} GeV at x=0.1, "
+              f"y = {y['28.6']:.2f} or {y['140.7']:.3f}", flush=True)
         for name in ("products", "pairing", "normalization", "structure", "resolution", "accepted", "diagnostics", "regularity"):
             out = json.loads(run(str(ROOT / (name+".py"))))
             if name == "structure":

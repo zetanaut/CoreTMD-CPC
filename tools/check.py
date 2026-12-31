@@ -13,15 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SUP = ROOT / "supplements"
 CALC = ROOT / "calculations"
 S2 = "CoreTMD_CPC_Reproduction.zip"
-CODE = "CoreTMD-0.4.0rc2.zip"
-PACKAGE_SHA256 = "611aaca8d2343034f92e221b925efe0fb16ae618df6a6151a27df0e6fc88ee1f"
+CODE = "CoreTMD-0.4.0.zip"
+PACKAGE_SHA256 = "d7f90e7e987057c690b110a87d037f2a82da1d13c9794fc6575bb234d748f368"
 MANIFEST = "supplements-sha256.txt"
 PAYLOAD = {S2, "recoil_checks.pdf", "recoil_checks.tex", "SUPPLEMENTS.md"}
-LISTINGS = {
-    "assemble": "2475126378316dc7395407a111f68ead97b1b70537a69daeafd396eb55dda410",
-    "transport": "db4c493e2e58bd5dee5fb1c9b53f14c38a17e9e8d664834e11e1bd20bdc80b6d",
-    "inference": "125136c880e670aff6cbc2afb2c1818ed4ecbc2b7ec0ff6b67a7e1228b1d7021",
-}
+LISTINGS = ("assemble", "closure", "transport", "inference", "rates")
 
 
 def require(ok, detail):
@@ -72,10 +68,9 @@ def verify_sources():
     for path in CALC.iterdir():
         if path.is_file() and path.suffix in (".py", ".json", ".tex", ".zip"):
             require(path.name in files, f"Unarchived calculation: {path}")
-    for name, digest in LISTINGS.items():
-        path = ROOT / "walkthroughs" / (name + ".py")
-        require(sha256(path.read_bytes()).hexdigest() == digest, f"Changed paper listing: {name}")
-    print(f"S1, {len(files)} S2 files, {len(code)} package files and three listings match.", flush=True)
+    for name in LISTINGS:
+        require(f"walkthroughs/{name}.py" in code, f"Missing listing: {name}")
+    print(f"S1, {len(files)} S2 files, {len(code)} package files and five listings match.", flush=True)
 
 
 def verify_links():
@@ -108,6 +103,8 @@ def main():
     run("tools/pages.py", "--verify")
     run("-m", "unittest", "discover", "-s", "tests")
     run("-m", "unittest", "walkthroughs.test_replicas")
+    run("-m", "walkthroughs.closure")
+    run("-m", "walkthroughs.rates")
     run("origins/bins.py")
     run("-m", "walkthroughs")
     if args.full or args.export:

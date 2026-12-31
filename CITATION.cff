@@ -2,8 +2,10 @@ cff-version: 1.2.0
 message: "Cite the version used and the input sources documented in DATA.md."
 title: "CoreTMD. Finite tests of component transport and reuse"
 type: software
-version: "0.4.0rc2"
+version: "0.4.0"
 authors:
   - family-names: Keller
     given-names: Dustin
-abstract: "CoreTMD compares fits of transverse-momentum-dependent distributions and fragmentation functions. It checks changes of convention, tests whether predictions determine a quantity of interest and solves affine comparisons exactly. The examples include pion spin asymmetries and E605 dilepton production."
+abstract: "CoreTMD compares fits of transverse-momentum-dependent distributions and fragmentation functions. It checks changes of convention, tests whether predictions determine a quantity of interest and solves affine comparisons exactly. Examples cover flavor sharing, joint evolution inputs, pion spin asymmetries and E605 dilepton production."
+repository-code: "https://github.com/zetanaut/CoreTMD-CPC"
+url: "https://zetanaut.github.io/CoreTMD-CPC/"

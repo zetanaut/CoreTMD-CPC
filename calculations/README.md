@@ -8,7 +8,11 @@ Run this command in the directory containing `reproduce.py`. All examples work o
 python3 -BS reproduce.py
 ```
 
-The program runs the tests, compares the results with the supplied values and regenerates the sources for Figures 9 and 10. It repeats the recoil calculation on three grids. Look for `All checks passed.` at the end.
+First look for the Section 5 results. At x = 0.1 and b = 1 GeV⁻¹ the ART23 NNPDF mean parameter row gives a sharing error of 0.84%. For 241 of the 300 members the error exceeds 10%. These are errors in representing two fitted profiles with one function. They do not measure the quality of a cross-section fit.
+
+The next lines give the two bounds in Eq. (27) and the MAP22 contrast. The joint contrast vanishes to numerical precision because all radii share one quadratic coefficient. Treating the radii independently gives a spurious standard deviation of 0.0162.
+
+The program also runs all five Python listings, checks the stored results and regenerates the sources for Figures 9 and 10. It repeats the recoil calculation on three grids. Look for `All checks passed.` at the end.
 
 ## Recoil calculations
 
@@ -19,9 +23,11 @@ The program runs the tests, compares the results with the supplied values and re
 To explore one result, run the first two lines below in a POSIX shell to unpack the software and set the import path. Then run the calculation of interest. The extracted package includes a Python reference, sample inputs and expected results.
 
 ```sh
-python3 -m zipfile -e CoreTMD-0.4.0rc2.zip .
-export PYTHONPATH="$PWD/CoreTMD-0.4.0rc2"
-python3 -BS -m coretmd affine CoreTMD-0.4.0rc2/examples/affine.json
+python3 -m zipfile -e CoreTMD-0.4.0.zip .
+export PYTHONPATH="$PWD/CoreTMD-0.4.0"
+python3 -BS -m coretmd profile
+python3 -BS -m coretmd affine CoreTMD-0.4.0/examples/affine.json
+python3 -BS kinematics.py
 python3 -BS products.py
 python3 -BS regularity.py
 python3 -BS pairing.py
@@ -37,13 +43,15 @@ cmp rebuilt/profiles.tex profiles.tex
 cmp rebuilt/plot.tex plot.tex
 ```
 
-The programs print their results as JSON. If the spin calculation finds equal favored and disfavored amplitudes, it reports which combination of transversities the data leave undetermined.
+The numerical programs print their results as JSON. If the spin calculation finds equal favored and disfavored amplitudes, it reports which combination of transversities the data leave undetermined.
 
 The last five commands regenerate the two drawings in `rebuilt/` and compare them with the supplied TeX files. A successful `cmp` prints nothing.
 
 | Input | Reproduced result |
 |---|---|
+| `coretmd profile` | Section 5. Calculate member and mean-row errors, the free-normalization bounds and fixed-shape errors, and the kernel contrast. The separate fixed-normalization example serves as a numerical check. |
 | `coretmd affine` | Section 6.4 and Theorem 17. Fixed-ratio log predictions and unequal kernels. The package tests also recover the contrast from a single family and check empty overlaps. |
+| `kinematics.py` | Section 3.7. Calculate the fixed inelasticity and SIDIS scale for the given beam energies. |
 | `products.py` | Section 3.7. Ordered versus summed inputs, missing products, coefficient changes, disconnected graphs and joint signs. |
 | `regularity.py` | Table 6. Recompute all separate and common scores on the default grid from stored mixtures. Verify the two degree-six path bounds with rational arithmetic after quadrature. |
 | `pairing.py` | Theorem 2 and Section 7.1. Exact affine conversion test. `screen` accepts integer and rational entries. The function `run` constructs eight tables and tests seven proposals, including an interchange of two momentum fractions. Two further tests use two flavors, three radii and unequal fraction grids, with one deliberately wrong sign in the second test. |
@@ -53,7 +61,9 @@ The last five commands regenerate the two drawings in `rebuilt/` and compare the
 | `accepted.py` | Table 5. Compute the accepted intervals on the profile path at three resolutions. In `unconditional`, compare the closest interval endpoints with the minimum gap at matched spectra. The `nearby` values give the weighted distance, conditional gap and lower bound at slope 0.01. |
 | `diagnostics.py` | Figure 9 and Table 5. The `pp` rows give the probabilities below 1 and 1.6 GeV and their ratio. The report also includes derivative ranks, singular values and the effect of changing the assumed errors. The `paths` results come from `stress.py`. |
 | `figure.py` | Figure 10. Use the recoil report and `diagnostics.json` to draw the residuals and the gaps between assignments. |
-| `*.json` | Reference results for the eight scripts. `timings.json` additionally records the measured times for Table 8. |
+| `*.json` | Reference results for the calculations. `timings.json` additionally records the measured times for Table 8. |
+
+The profile inputs are four small tables in `CoreTMD-0.4.0/coretmd/data/`. The package's `DATA.md` lists the source files and field selections. For an optional cross-check run `python3 -BS prepare_profiles.py --output fresh` from this directory to regenerate the tables from the published archives. With local copies add `--directory PATH`. The offline calculation never downloads files.
 
 In `pooled_bound` in `stress.py`, the local variables `t`, `p`, `B` and `y` correspond to the scaled data, reference prediction z, matrix J and auxiliary vector ρ in S1 §4, respectively.
 

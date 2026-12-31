@@ -17,6 +17,7 @@ Run `python3 -BS tools/run.py pairing` from the top directory to test the propos
 
 | Argument to `python3 -BS tools/run.py` | Program | Reference |
 |---|---|---|
+| `kinematics` | [SIDIS scale alignment](../calculations/kinematics.py) | [JSON](../calculations/kinematics.json) |
 | `pairing` | [Affine pairing screen](../calculations/pairing.py) | [JSON](../calculations/pairing.json) |
 | `products` | [Ordered products](../calculations/products.py) | [JSON](../calculations/products.json) |
 | `normalization` | [Family transport](../calculations/normalization.py) | [JSON](../calculations/normalization.json) |

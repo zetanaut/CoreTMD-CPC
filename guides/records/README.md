@@ -35,4 +35,8 @@ The [two-chart report](../../expected/charts.json) starts with 12 states per cha
 
 In [structure.json](../../calculations/structure.json), `records.with_members` adds partner replies, including an explicit inadmissible case. The initial counts 10 and 8 both become 10. A forbidden input and a permitted zero carry different information. The same file's `transport_test` keeps the joint support and evaluations but takes one proton value to two different answers. This is the obstruction to exporting that conversion as a map on the proton alone.
 
-The record answers a specified collection of uses. The Core TMD of Definition 1 has the complete declared diagram of QCD relations. The measured image, the record for a particular task and that individual object answer different questions.
+## What the individual operator adds
+
+Definition 1 starts from the projected operator on test functions. Pull it back along each admitted comparison and retain the restrictions under composition. Evaluating these insertions on chosen states can discard distinctions. A record for specified uses can discard more.
+
+Try `python3 -BS -m walkthroughs.closure`. With independent quark and antiquark coordinates the first test keeps only the quark. The probes (0, 1) and (0, 0) agree there and differ on the pulled-back antiquark. Retaining both coordinates gives a reconstruction row (0, 1). This tests the right square of the [operator diagram](../../figures/source/operator-squares.tex). For the left square, check that the proposed map on tests gives that same insertion. The analyst supplies the identities and maps. The probes need not be available physical states.

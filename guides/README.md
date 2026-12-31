@@ -10,6 +10,8 @@ When you combine two components, [compare Drell–Yan, SIDIS and annihilation](p
 
 ## Compare fits
 
+[Inspect fitted shapes](profiles/README.md) to measure the cost of sharing a flavor profile and test a kernel contrast across radii.
+
 [Change the coordinates of a fit](transport/README.md) and follow what happens to its parameter bounds. For your own analysis, [use a table of replicas](replicas/README.md) to look for two assignments that agree on the supplied predictions and differ on a target of your choice.
 
 The [pion and spin examples](inference/README.md) show how an additional measurement can distinguish assignments. The [affine solver](affine/README.md) tests agreement over entire affine families, even when a finite sample misses the ambiguity.

@@ -1,4 +1,4 @@
-"""Read the three paper listings, then vary one assumption at a time."""
+"""Read the assembly, transport and inference listings, then vary one assumption at a time."""
 import argparse
 from dataclasses import replace
 from fractions import Fraction as Q

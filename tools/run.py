@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CALC = ROOT / "calculations"
-SCRIPTS = ("pairing", "products", "normalization", "structure", "resolution",
+SCRIPTS = ("kinematics", "pairing", "products", "normalization", "structure", "resolution",
            "accepted", "diagnostics", "regularity")
 
 

@@ -28,7 +28,7 @@ Start with the task, then open the source and its worked example. [Public import
 
 ## Domain-specific routines
 
-[sharing.py](sharing.py) solves the one-node minimax problem. [diagnostics.py](diagnostics.py) checks the three-node profile and scalar controls. [study.py](study.py) evaluates the two partner models and scale charts. [pions.py](pions.py) and [spin.py](spin.py) implement the unpolarized and polarized reductions. [recoil.py](recoil.py) reads the [two tables](data/README.md). [__main__.py](__main__.py) dispatches the ten commands.
+[sharing.py](sharing.py) solves the one-node minimax problem. [profiles.py](profiles.py) computes the free-normalization bound, flavor comparisons and joint kernel contrast. [diagnostics.py](diagnostics.py) checks a separate fixed-normalization example and scalar controls. [study.py](study.py) evaluates the two partner models and scale charts. [pions.py](pions.py) and [spin.py](spin.py) implement the unpolarized and polarized reductions. [recoil.py](recoil.py) reads the [two tables](data/README.md). [__main__.py](__main__.py) dispatches the ten commands.
 
 ## Reading a result
 

@@ -20,9 +20,17 @@ Look at the two columns in the output. **Support** tells you whether the two fit
 
 ## From a TMD to a prediction
 
-The **Core TMD** describes an operator component through its relations to other QCD quantities. The **Typed TMD** specifies how an analysis realizes it, including the accuracy, compatible inputs, fit restrictions and inference procedure.
+The **Core TMD** consists of a projected operator on test functions and its images under the specified QCD comparisons. The [operator example](guides/records/README.md) tests whether a conversion stays within one component or requires a larger block. The **Typed TMD** specifies how an analysis realizes it, including the accuracy, compatible inputs, fit restrictions and inference procedure.
 
 The [worked examples](guides/README.md) start with a single component and move on to Drell–Yan, semi-inclusive deep inelastic scattering, annihilation and spin asymmetries. You specify the physical relations and their domain. The [Python library](coretmd/README.md) checks finite constructions and solves affine comparisons exactly.
+
+## Test a published parametrization
+
+```sh
+python3 -BS -m coretmd profile
+```
+
+[Follow the calculation](guides/profiles/README.md) to compare a mean parameter vector with individual fit members and to distinguish a constraint on the shape from information in the data. The inputs are included. No fit or network access is required.
 
 ## Reproduce the paper
 

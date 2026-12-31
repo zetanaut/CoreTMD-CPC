@@ -1,6 +1,12 @@
-# Recoil inputs
+# Numerical inputs
 
 [Home](../../README.md) · [Sources and units](../../DATA.md) · [Recoil walkthrough](../../guides/recoil/README.md)
+
+## Profile and evolution inputs
+
+The [parameter comparisons](../../guides/profiles/README.md) use [inverse lengths](art_nodes.csv), [mean parameters](art_means.csv), [matched pairs](art_pairs.csv) and [kernel coefficients](map_curves.csv). See [units and regeneration](../../DATA.md) for the original releases and selection rules.
+
+## Recoil inputs
 
 Both tables use a fixed order. The bin table begins with a commented header. The network table has no header.
 

@@ -16,7 +16,7 @@ FILES = ("recoil_checks.pdf", "recoil_checks.tex", "CoreTMD_CPC_Reproduction.zip
 SOURCE_LIST = ROOT / "tools" / "pages.sha256"
 WEB = ("index.html", "s1.html", "s2.html", "reader.css", "reader.js")
 TITLE = "The Core TMD and the Typed TMD"
-VERSION = "0.4.0rc2"
+VERSION = "0.4.0"
 
 
 def render(source, kind):
@@ -78,7 +78,7 @@ def overview():
 <span class="go">Read the analysis <b>→</b></span></a>
 <a class="choice" href="s2.html"><span class="eyebrow">S2 &nbsp; / &nbsp; Software</span>
 <h2>Reproducible calculations</h2>
-<p>Use Python to compare fit restrictions, test which quantities the predictions determine and repeat the numerical examples in the paper.</p>
+<p>Check how a shared shape affects individual fit members. Reproduce the kernel contrast, conversion tests and recoil calculations offline.</p>
 <span class="go">Open the walkthrough <b>→</b></span></a>
 </div>
 <section class="lookup" id="links"><div><div class="eyebrow">An example from Table 6</div>
@@ -210,9 +210,10 @@ def reproduction():
         raise ValueError("Review changes to the S2 headings")
     before,index = parts[3].split("<table>",1)
     index,notes = index.split("</table>",1)
-    for name in ("products","regularity","pairing","normalization","structure","resolution","accepted","diagnostics","figure"):
+    for name in ("kinematics","products","regularity","pairing","normalization","structure","resolution","accepted","diagnostics","figure"):
         token = f'<code>{name}.py</code>'
         index = index.replace(token, f'<code id="{name}">{name}.py</code>', 1)
+    index = index.replace("<code>coretmd profile</code>", '<code id="profile">coretmd profile</code>')
     index = '<div class="scroll"><table class="scripts">' + index + "</table></div>"
     preface = """<div class="note"><strong>Run the examples locally</strong>
 <a href="CoreTMD_CPC_Reproduction.zip" download>Download S2</a>, extract it and enter
@@ -224,7 +225,7 @@ def reproduction():
                 ("precision","Precision and inputs",notes),
                 ("refit","Repeat the optional optimization",parts[4])]
     return reader("s2","Reproducible calculations",
-                  "Try the examples with the supplied inputs, then explore how a change of convention or a restriction on the fitted shapes affects the result.",
+                  "Start with the supplied fit parameters. Compare individual members with the mean row, then test which predictions survive a change of shape or convention.",
                   sections,FILES[2],"Download S2 · ZIP","s1","S1 · Recoil calculations and checks")
 
 

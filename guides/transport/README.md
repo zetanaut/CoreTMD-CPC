@@ -33,6 +33,6 @@ python3 -BS -m coretmd profile
 
 The [sharing test](../../expected/sharing.json) solves the scalar minimax problem for a common residual G at one node. An optimizer with unlimited flexibility still cannot go below 1/2 in this example. A zero obstruction at every node is a necessary check when a single network must serve all nodes.
 
-The [profile test](../../expected/profile.json) asks whether one specified shape can meet three required values. Matching the endpoints and optimizing all three jointly give different tests. Read `minimax` for the latter, about 0.008135 in relative units. This bound is local to the specified shape and nodes.
+The [profile test](../profiles/README.md) allows a free normalization in Eq. (27). For the separate three-node exercise with a prescribed normalization, inspect `fixed_normalization_example.minimax` in the [output](../../expected/profile.json).
 
 For fitted samples, omit coverage unless you can justify a complete finite domain. A missing mate then has limited force. An actual mismatch of two defined responses is still evidence against the proposed evaluation identity.

@@ -2,26 +2,27 @@
 
 [Home](../../README.md) · [Walkthroughs](../README.md) · [S1 and S2](../../supplements/README.md) · [Mathematical tools](../../coretmd/README.md)
 
-Use the links below to inspect the inputs and calculations for each result. The general proofs are in the paper. To run the three Python examples from Section 7, see the [worked examples](../../walkthroughs/README.md).
+Use the links below to inspect the inputs and calculations for each result. The general proofs are in the paper. To run the five Python listings from Section 7, see the [worked examples](../../walkthroughs/README.md).
 
 ## From statements to computations
 
 | Article | Mathematical step | What to inspect or run |
 |---|---|---|
-| §§1–2, pp. 1–6 | Fix the operator, paths, scale choices, matching, PDF and measured quantities | [Component and assembly](../components/README.md) checks a declared matched pair, scalar roles and bin conventions. The forward limit and operator product expansion are physical inputs. |
-| Definition 1, §3.2 | Place one component in its diagram of relations | [Component tags](../../coretmd/component.py) implement a restricted quark example. The [record guide](../records/README.md) explains what a projection loses. |
+| §§1–2 | Fix the operator, paths, scale choices, matching, PDF and measured quantities | [Component and assembly](../components/README.md) checks a declared matched pair, scalar roles and bin conventions. The forward limit and operator product expansion are physical inputs. |
+| Definition 1 and operator representation theorem, §3.2 | Test whether the selected operator stays within its image under a comparison | [Two squares](../../figures/source/operator-squares.tex) and [rational closure example](../../walkthroughs/closure.py). The [record guide](../records/README.md) distinguishes probes from fitted states. |
 | Theorem 2, §3.3 | With independent species tables, classify conversions preserving DY and SIDIS | [screen](../../calculations/pairing.py) checks rational affine proposals on all real inputs in this diagram. [Failures](../../calculations/pairing.json) include swapping two fractions. |
 | Theorem 3, §§3.4–3.5 | Keep exactly the distinctions visible along the declared routes | [refine](../../coretmd/record.py), [charts](../../expected/charts.json), [records and partner checks](../../calculations/structure.py) |
 | Proposition 4, §3.6 | Balanced evaluations descend to the quotient | [Pairing guide](../pairings/README.md) connects reciprocal changes to the product test and identifies what the graph assumes. |
 | Theorems 5–6, §3.7 | Remove the species projections, classify the larger symmetry and test annihilation recovery | [Ordered and summed examples](../../calculations/products.json) and `summed_channels` in [structure.py](../../calculations/structure.py). The block classification is proved in the article. |
 | Definition 7, Proposition 8, §§4.1–4.3 | Declare a construction and keep the same member in all its calls | [Slot and Plan](../../coretmd/assembly.py), [joint assignments](../../examples/partners.json) and `joint` in [structure.json](../../calculations/structure.json) |
 | Theorem 9, §§4.4–4.6 | Separate transport of compatible states from a new prediction | [Transport guide](../transport/README.md), [two-reaction calculation](../../calculations/normalization.py), [moment conversion](../../coretmd/transport.py) |
-| §5, pp. 20–21 | Determine whether a shared residual or specified shape can compensate a change | [sharing](../../coretmd/sharing.py) and [profile](../../coretmd/diagnostics.py) |
+| §5 | Test flavor sharing, the free-normalization bound in Eq. (27) and a joint kernel contrast | [Published parameters](../profiles/README.md), [reference values](../../expected/profile.json) and [one-node minimax solver](../../coretmd/sharing.py) |
+| §6, observation and evolution | Separate resolved ambiguity from the null space of the bin response | [Two maps](../../figures/source/resolution.tex) and [common-rate example](../../walkthroughs/rates.py) |
 | Theorem 10 and Proposition 11, §§6.1–6.3 | Glue rules on common images, bound the error at repeated or nearby responses | [compare](../../coretmd/reuse.py), [pions](../../coretmd/pions.py), `gluing` and `nearby` in [structure.json](../../calculations/structure.json) |
 | Theorem 12, §6.4 | Determine a kernel contrast and its sharp positive interval | [Kernel walkthrough](../affine/README.md), [shift checks](../../calculations/structure.py) and [additional observations](../../calculations/resolution.py) |
 | §6.5 | Separate spin information from a sign choice or magnitude restriction | [Four solutions](../../expected/spin.json) and [predicate catalogue](../../coretmd/catalogue.py) |
 | Proposition 13, §6.6 | Compute rank for the stored profiles and distinguish local and global tests | [Diagnostics](../../calculations/diagnostics.py), [recoil guide](../recoil/README.md) and [S1](../../supplements/recoil_checks.pdf) |
-| §7, pp. 30–34 | Apply the formalism to an existing calculation | [Listings](../../walkthroughs/README.md), [ten commands](../../examples/README.md), [ensemble template](../replicas/README.md) |
+| §7 | Apply the formalism to an existing calculation | [Listings](../../walkthroughs/README.md), [ten commands](../../examples/README.md), [ensemble template](../replicas/README.md) |
 | Appendix A, Propositions 14–15 | Keep composable distinctions or project to an observation image | [Record refinement](../records/README.md) and the `image_counts` example in [products.json](../../calculations/products.json) |
 | Appendix B, Proposition 16 | Track what partial evidence leaves open | [Finite catalogue](../../coretmd/catalogue.py), [family tests](../../tests/test_families.py). Evidence for an unrestricted law remains an external premise. |
 | Appendix C, Theorems 17–18 and Proposition 19 | Solve exact mixed affine equations, translate a recovery rule and study flavor sensitivity | [Solver](../../coretmd/affine.py), [certificates](../../tests/test_affine.py), `kernel` and `flavor` in [structure.json](../../calculations/structure.json) |
