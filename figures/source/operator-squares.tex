@@ -6,11 +6,11 @@
 \node (tp) at (0,0) {$T_P$};
 \node (mp) at (2.55,0) {$\mathcal V_P$};
 \node (ap) at (5.10,0) {$\mathcal I_P$};
-\draw[->,ctblue] (tq) -- node[above] {$q_Q$} (mq);
-\draw[->,ctblue] (mq) -- node[above] {$i_Q$} (aq);
-\draw[->,ctblue] (tp) -- node[below] {$q_P$} (mp);
-\draw[->,ctblue] (mp) -- node[below] {$i_P$} (ap);
-\draw[->,ctteal] (tq) -- node[left] {$\ell$} (tp);
-\draw[->,ctrust,dashed] (mq) -- node[right] {$\rho$} (mp);
+\draw[ctonto] (tq) -- node[above] {$q_Q$} (mq);
+\draw[{Hooks[right]}-Stealth,ctblue] (mq) -- node[above] {$i_Q$} (aq);
+\draw[ctonto] (tp) -- node[below] {$q_P$} (mp);
+\draw[{Hooks[right]}-Stealth,ctblue] (mp) -- node[below] {$i_P$} (ap);
+\draw[->,ctteal,line width=.6pt] (tq) -- node[left] {$\ell$} (tp);
+\draw[->,ctrust,dashed] (mq) -- node[right] {$\exists!\,\rho_g$} (mp);
 \draw[->,ctblue] (aq) -- node[right] {$g^*$} (ap);
 \end{tikzpicture}

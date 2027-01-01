@@ -25,7 +25,7 @@ A fit with a shared profile can change the other inputs. The counts alone say no
 
 ## Can a new profile absorb a kernel shift?
 
-The two pairs under `free_normalization` have matching collinear and perturbative identifiers. At b = 4 GeV⁻¹ each pair supplies three required values for an ordered up-quark term. Equation (27) uses log concavity to place a lower bound on any trial profile in this family, even after freeing the normalization.
+Field 5 is 1 for all 1,000 MSHT20 members. At the precision of the file, 45 members have B_NP = 1.48081. Requiring a common PDF identifier as well leaves the pairs 288–289 and 517–518, with identifiers 289 and 505 respectively. These are the two entries in `free_normalization`. At b = 4 GeV⁻¹ each pair supplies three required values for an ordered up-quark term. Equation (27) uses log concavity to place a lower bound on any trial profile in this family, even after freeing the normalization.
 
 ```python
 from coretmd.profiles import ordered_terms, shape_bound
@@ -36,7 +36,9 @@ for pair in ordered_terms():
     assert abs(shape_bound([7*x for x in h]) - shape_bound(h)) < 1e-12
 ```
 
-The lower bounds are 0.31% and 1.27%, rounded down. Fixing the second member’s shape and optimizing only the common scale gives 9.0% and 22.4%. A zero lower bound would leave the question open. The independent bisection example under `fixed_normalization_example` uses different inputs and fixes the normalization.
+The lower bounds are 0.31% and 1.27%, rounded down. Fixing the second member’s shape and optimizing only the common scale gives 9.0% and 22.4%. A zero lower bound would leave the question open.
+
+For comparison, a separate three-node exercise fixes the normalization and uses illustrative inputs. Run `python3 -BS -c "from coretmd.diagnostics import profile_test; print(profile_test()['minimax'])"` to see its result. It does not enter the published-member comparison.
 
 ## Why can a contrast have zero variance?
 

@@ -1,6 +1,6 @@
 # CoreTMD
 
-Python reference · Version 0.4.0
+Python reference · Version 0.4.1
 
 CoreTMD tests the relation between a QCD component, its realization in a fitted family and what the predicted observables determine. Its finite routines take joint assignments and operations from an analysis. The analyst supplies the physics of the operator definitions, schemes, applicable relations, domains and approximations. A correct conversion can coexist with a biased restriction of the fit family. A fully compatible family can still leave an inverse problem unresolved.
 
@@ -29,7 +29,7 @@ For imports from other projects use `python3 -m pip install .` in a virtual envi
 ## Reproduce the expanded article
 
 * `controls` gives the two rapidity-split readings, first-order coefficients and the weighted multiplicity examples in addition to the operator and interface checks. Compare `split.common` with `split.doubled_A` and `split.doubled_both`. A shared error need not affect this test.
-* `profile` evaluates the Section 5 tests offline. In `ART23`, compare `row_zero` at b = 1 with `median_by_b` and `above_10_percent`. Errors are fractions. The key `free_normalization` gives the Eq. (27) lower bound and the error with the second shape held fixed. Both allow a free common factor. The small bisection problem in `fixed_normalization_example` instead fixes that factor. Its `minimax` of 0.00813481 applies only to the illustrative inputs. In `MAP22`, `joint_sd` uses one curve per member while `independent_sd` discards the correlations between radii. See [input definitions](DATA.md).
+* `profile` evaluates the Section 5 tests offline. In `ART23`, compare `row_zero` at b = 1 with `median_by_b` and `above_10_percent`. Errors are fractions. The key `free_normalization` gives the Eq. (27) lower bound and the error with the second shape held fixed. Both allow a free common factor. Read `lower_bound` for the limit on a refitted shape and `fixed_shape_error` for the second member’s given shape. In `MAP22`, `joint_sd` uses one curve per member while `independent_sd` discards the correlations between radii. See [input definitions](DATA.md).
 * `pions examples/pions.json` contracts two unpolarized pion charges and a pair at one node. Each branch is a restriction on the sign of the input parameter t. The observed pair yield and target negative-pion reading are both computed from the same state. At equal pair yields the proposed negative-pion values differ by up to 1.6. The union of the two listed families gives minimum worst-case error 4/5. Numerical units and the absolute-distance metric are fixed in this example.
 * `recoil` returns both target definitions. The named `pp` entries give unconditional P_1 and P_1.6 and their ratio R_1 for A, B and T. The cut columns with suffix `_P` give the unconditional probabilities, gaps and margins. The original cut fields, `lower_bound`, `best` and `tied_at_one` use the conditional fraction below the cut given recoil below 1.6 GeV. Use `best_P` for unconditional cuts. The program reads both weight rows. The first gives the two exchanged assignments. The second gives the separately fitted common profile. The stored records include the data values, effective errors, mass indices, predictions and weighted residuals needed for both panels of the figure. Run time and the input assumptions are documented in [DATA.md](DATA.md).
 
@@ -151,4 +151,4 @@ Labels are local to a setting and run. Use `routes` for the endpoints and `decod
 
 ## Citation
 
-Dustin Keller, *CoreTMD. Finite tests of component transport and reuse*, version 0.4.0, accompanying software archive. See [CITATION.cff](CITATION.cff) and credit the sources in [DATA.md](DATA.md) when using the recoil example.
+Dustin Keller, *CoreTMD. Finite tests of component transport and reuse*, version 0.4.1, accompanying software archive. See [CITATION.cff](CITATION.cff) and credit the sources in [DATA.md](DATA.md) when using the recoil example.

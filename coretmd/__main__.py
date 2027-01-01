@@ -12,7 +12,7 @@ from .component import bind, example
 from .recoil import replay
 from .pions import pions
 from .profiles import published_profiles
-from .diagnostics import controls_extra, profile_test
+from .diagnostics import controls_extra
 from .transport import shear
 from .spin import spin
 from .sharing import sharing
@@ -61,7 +61,6 @@ def main():
         result = tables[args.action](**json.loads(args.file.read_text(encoding="utf-8"), object_pairs_hook=unique))
     elif args.action == "profile":
         result = published_profiles()
-        result["fixed_normalization_example"] = profile_test()
     elif args.action == "charts":
         result = two_scales({f"F={f},a={a},n={n}": (f, a)
                              for f, a, n in product(range(3), ("1/2", 1), range(2))})

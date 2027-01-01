@@ -1,6 +1,6 @@
 # 4 · Separate a change of convention from a fit restriction
 
-[Guide index](../README.md) · [Theorem 9 and Table 2](../paper/README.md) · [Next → Inference](../inference/README.md)
+[Guide index](../README.md) · [Theorem 12 and Table 2](../paper/README.md) · [Next → Inference](../inference/README.md)
 
 Scheme covariance tells you how a component and its partners change. Invariance tests the physical evaluation after those changes. A further question determines whether two fits still permit the same complete assignments.
 
@@ -33,6 +33,6 @@ python3 -BS -m coretmd profile
 
 The [sharing test](../../expected/sharing.json) solves the scalar minimax problem for a common residual G at one node. An optimizer with unlimited flexibility still cannot go below 1/2 in this example. A zero obstruction at every node is a necessary check when a single network must serve all nodes.
 
-The [profile test](../profiles/README.md) allows a free normalization in Eq. (27). For the separate three-node exercise with a prescribed normalization, inspect `fixed_normalization_example.minimax` in the [output](../../expected/profile.json).
+The [profile test](../profiles/README.md) allows a free normalization in Eq. (27). In the [profile report](../../expected/profile.json), compare `lower_bound` and `fixed_shape_error` for each pair under `free_normalization`.
 
 For fitted samples, omit coverage unless you can justify a complete finite domain. A missing mate then has limited force. An actual mismatch of two defined responses is still evidence against the proposed evaluation identity.

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[baseline=(current bounding box.center),
+  >={Stealth[length=1.8mm,width=1.25mm]},every node/.style={inner sep=2.5pt}]
+\node (k) at (0,0) {$\mathcal K_Q^{\rm cl}(P)$};
+\node (d) at (3.50,0) {$\mathsf{Act}_Q(P)$};
+\node (kb) at (0,-1.47) {$\mathcal K_Q^{\rm cl}(X)$};
+\node (db) at (3.50,-1.47) {$\mathsf{Act}_Q(X)$};
+\draw[ctonto] (k) -- node[above] {$\epsilon_{Q,P}$} (d);
+\draw[ctonto] (kb) -- node[below] {$\epsilon_{Q,X}$} (db);
+\draw[->,ctteal] (k) -- node[left] {$b^*\circ -$} (kb);
+\draw[->,ctteal] (d) -- node[right] {$-\circ \mathsf D(b)$} (db);
+\end{tikzpicture}

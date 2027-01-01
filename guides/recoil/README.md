@@ -36,6 +36,8 @@ python3 -BS tools/run.py regularity
 | [Additional witnesses and bounds](../../calculations/stress.py) | `paths` in the diagnostics report | Additional network pairs can reverse the signed gaps. The bounds in S1 §4 use the same finite operator and weights. |
 | [Shape restrictions](../../calculations/regularity.json) | `difference`, `gap_P`, `gap_R`, `path_excess_bound` | Each comparison uses its own separate fit and five optimized mass factors. Multiply fractional gaps by 100 for percentage points. |
 
+For Section 7.3 run `python3 -BS tools/run.py accepted` and inspect `gaussian` in the first grid. The `nearby` pair (0 and 0.99) and the `endpoints` pair (0 and 1) give `lower_bound_R` of 0.01480556 and 0.01923386. Each value is half the R(1) gap times the Gaussian overlap. These use the hypothetical common diagonal covariance. The separate top-level `nearby` array uses a slope limit.
+
 Table 4 uses the stored network weights. Table 6 fits free knot heights afresh in its first row. The two pairs can have similar costs and different target gaps. With cubic tapers and tapered exponentials the common fit costs about 2.04 and 0.71 additional units, respectively. Both absolute scores are worse than the free-knot scores. In these two families the path through a common fit stays within four units of its own attained separate fit. The allowance has no confidence-level interpretation. The result does not establish different transverse motion in the two hadrons.
 
 ## Optional optimization

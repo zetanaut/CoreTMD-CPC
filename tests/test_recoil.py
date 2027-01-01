@@ -60,4 +60,9 @@ class Replay(unittest.TestCase):
             file = "partners" if name == "study" else name
             extra = [f"examples/{file}.json"] if name in ("study", "spin", "sharing", "scheme", "pions") else []
             raw = subprocess.check_output([sys.executable, "-BS", "-m", "coretmd", name]+extra, cwd=ROOT)
-            check(json.loads(raw), json.loads((ROOT/"expected"/(name+".json")).read_text()))
+            report = json.loads(raw)
+            if name == "profile":
+                self.assertEqual(set(report), {"ART23", "MAP22", "free_normalization"})
+                for pair in report["free_normalization"]:
+                    self.assertLessEqual(pair["lower_bound"], pair["fixed_shape_error"])
+            check(report, json.loads((ROOT/"expected"/(name+".json")).read_text()))

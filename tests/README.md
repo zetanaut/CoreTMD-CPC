@@ -7,7 +7,7 @@ python3 -BS -m unittest discover -s tests -v
 python3 -BS -m unittest walkthroughs.test_replicas -v
 ```
 
-The first command runs the original 53 package tests. The second runs four additional tests for the repository's CSV example.
+The first command runs 57 package tests. The second runs four additional tests for the repository's CSV example.
 
 | Suite | What it exercises |
 |---|---|

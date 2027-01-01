@@ -7,7 +7,7 @@ import argparse
 import csv
 from decimal import Decimal
 from hashlib import sha256
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 from urllib.request import urlopen
@@ -72,11 +72,21 @@ def main():
             # Effective inverse lengths at x = 0.1, before taking sech.
             nodes.append((name, member, (9*p[5]+p[6])/10, (9*p[7]+p[8])/10))
         if name == "MSHT20":
+            field5 = Counter(p[4] for p in rows.values())
+            bcounts = Counter(p[1] for p in rows.values())
+            common = Decimal("1.48081")
+            if field5 != {Decimal("1"): 1000} or bcounts[common] != 45:
+                raise ValueError("Unexpected ART23 MSHT20 field frequencies")
+            print(f"MSHT20: field 5 is 1 in all {len(rows)} members. "
+                  f"Field 2 is {common} in {bcounts[common]} members.")
             groups = defaultdict(list)
             for i, p in sorted(rows.items()):
                 groups[p[17], p[1], p[4]].append(i)
-            for (_, limit, _), group in groups.items():
+            for (pdf, limit, _), group in groups.items():
                 for i, j in combinations(group, 2):
+                    if limit != common:
+                        raise ValueError("Unexpected shared B_NP")
+                    print(f"Members {i}, {j}: PDF identifier {pdf}, B_NP = {limit}")
                     p, q = rows[i], rows[j]
                     pairs.append((i, j, limit, q[2]-p[2], q[3]-p[3],
                                   *p[5:7], *q[5:7]))

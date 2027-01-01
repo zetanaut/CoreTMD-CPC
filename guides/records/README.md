@@ -1,6 +1,6 @@
 # 2 · Compute a component record
 
-[Guide index](../README.md) · [Theorem 3 and Appendix A](../paper/README.md) · [Next → Pairings](../pairings/README.md)
+[Guide index](../README.md) · [Theorem 6 and Appendix A](../paper/README.md) · [Next → Pairings](../pairings/README.md)
 
 Two states can have the same proton value at the reference scale and different values after evolution. An export that retains just the first value would be ambiguous for the second use.
 
@@ -36,6 +36,8 @@ The [two-chart report](../../expected/charts.json) starts with 12 states per cha
 In [structure.json](../../calculations/structure.json), `records.with_members` adds partner replies, including an explicit inadmissible case. The initial counts 10 and 8 both become 10. A forbidden input and a permitted zero carry different information. The same file's `transport_test` keeps the joint support and evaluations but takes one proton value to two different answers. This is the obstruction to exporting that conversion as a map on the proton alone.
 
 ## What the individual operator adds
+
+Use `python3 -BS -m walkthroughs.core_actions` from the repository root to count changes of a component. The first line gives 64 transformations of two flavors at three radii, eight actions on the up-quark table and 16 transformations fixing both flavors at the first radius. The next lines show 2, 4 and 8 actions on inputs with one, two and three nonzero entries. Try a row of zeros. Only one action is visible. The software checks the supplied sign model. Which signs a physical comparison permits is a separate question.
 
 Definition 1 starts from the projected operator on test functions. Pull it back along each admitted comparison and retain the restrictions under composition. Evaluating these insertions on chosen states can discard distinctions. A record for specified uses can discard more.
 

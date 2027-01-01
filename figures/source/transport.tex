@@ -18,14 +18,14 @@
 \draw[ctedge] (sp)--node[right] {$S(a)$} (sq);
 \draw[ctedge] (ep)--node[left] {$E(a)$} (eq);
 \draw[ctedge] (dp)--node[left] {$D^+(a)$} (dq);
-\node[ctnode] (hp) at (109,50) {$H(Q)\times S_P$};
-\node[ctnode] (hq) at (158,50) {$H(Q)\times S_Q$};
-\node[ctnode] (gp) at (109,27) {$H(P)\times S_P$};
+\node[ctnode] (hp) at (109,50) {$\Pi(Q)\times S_P$};
+\node[ctnode] (hq) at (158,50) {$\Pi(Q)\times S_Q$};
+\node[ctnode] (gp) at (109,27) {$\Pi(P)\times S_P$};
 \node[ctnode] (y) at (158,27) {$Y$};
 \draw[ctedge] (hp)--node[above] {$1\times S(g)$} (hq);
-\draw[ctedge] (hp)--node[right] {$H(g)\times 1$} (gp);
+\draw[ctedge] (hp)--node[right] {$\Pi(g)\times 1$} (gp);
 \draw[ctedge] (hq)--node[left] {$\Phi_Q$} (y);
 \draw[ctedge] (gp)--node[below] {$\Phi_P$} (y);
 \node[cttext] at (41,6.6) {The record factors through $E$ via $\rho_P e_P=r_P$.\\$D^+(a)\,\rho_P=\rho_Q\,E(a)$};
-\node[cttext] at (134,6.6) {The partner pulls back along $g$.\\$\Phi_P(H(g)h,s)=\Phi_Q(h,S(g)s)$};
+\node[cttext] at (134,6.6) {The partner pulls back along $g$.\\$\Phi_P(\Pi(g)h,s)=\Phi_Q(h,S(g)s)$};
 \end{tikzpicture}

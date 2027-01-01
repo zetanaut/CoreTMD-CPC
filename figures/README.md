@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Table and theorem index](../guides/paper/README.md) · [S1 and S2](../supplements/README.md)
 
-All eleven numbered figures and four inline diagrams have editable sources. The Python replay checks the numerical drawings without TeX. To render the PDFs, use pdfLaTeX with the Elsevier `elsarticle` class, AMS, mathtools, Latin Modern, graphicx, booktabs, tabularx, microtype, xurl, xcolor, TikZ and hyperref. The [preamble](preamble.tex) and [drawing styles](source/styles.tex) reproduce the article's typography.
+All eleven numbered figures and six inline diagrams have editable sources. The Python replay checks the numerical drawings without TeX. To render the PDFs, use pdfLaTeX with the Elsevier `elsarticle` class, AMS, mathtools, Latin Modern, graphicx, booktabs, tabularx, microtype, xurl, xcolor, TikZ and hyperref. The [preamble](preamble.tex) and [drawing styles](source/styles.tex) reproduce the article's typography.
 
 ```sh
 python3 -BS tools/run.py plots
@@ -25,6 +25,8 @@ The first command regenerates `profiles.tex` and `plot.tex` from numerical input
 | 10 | [Residuals and cuts](../calculations/plot.tex) | [Plot generator](../calculations/figure.py) |
 | 11 | [Changing the partner](source/partners.tex) | Compare the recoil and polarized predictions |
 | §3.2 | [Operator and image](source/operator-squares.tex) | Check span closure before testing a prescribed map |
+| §3.2 | [Image factorization](source/operator-image.tex) | Identify comparisons that act alike on every test |
+| §3.2 | [Evaluation on states](source/operator-evaluation.tex) | Identify operator actions that agree on the chosen inputs |
 | §3.2 | [Naturality](source/naturality.tex) | Convert and restrict in either order |
 | §3.3 | [Input projections](source/projections.tex) | DY uses the distribution block and SIDIS uses both blocks |
 | §6 | [From resolved inputs to bins](source/resolution.tex) | Separate ambiguity in the factors from loss under measurement |

@@ -16,7 +16,7 @@ FILES = ("recoil_checks.pdf", "recoil_checks.tex", "CoreTMD_CPC_Reproduction.zip
 SOURCE_LIST = ROOT / "tools" / "pages.sha256"
 WEB = ("index.html", "s1.html", "s2.html", "reader.css", "reader.js")
 TITLE = "The Core TMD and the Typed TMD"
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 
 
 def render(source, kind):
@@ -210,7 +210,7 @@ def reproduction():
         raise ValueError("Review changes to the S2 headings")
     before,index = parts[3].split("<table>",1)
     index,notes = index.split("</table>",1)
-    for name in ("kinematics","products","regularity","pairing","normalization","structure","resolution","accepted","diagnostics","figure"):
+    for name in ("kinematics","products","regularity","core_actions","pairing","normalization","structure","resolution","accepted","diagnostics","figure"):
         token = f'<code>{name}.py</code>'
         index = index.replace(token, f'<code id="{name}">{name}.py</code>', 1)
     index = index.replace("<code>coretmd profile</code>", '<code id="profile">coretmd profile</code>')

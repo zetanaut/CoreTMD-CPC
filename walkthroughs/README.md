@@ -2,12 +2,13 @@
 
 [Home](../README.md) · [Tutorials](../guides/README.md) · [Use a fit sample](../guides/replicas/README.md)
 
-Section 7 of the paper contains five short Python listings. Run the commands below from the repository root to inspect the calculations.
+Section 7 of the paper contains six short Python listings. Run the commands below from the repository root to inspect the calculations.
 
 | Paper | Listing | Variable | Lesson |
 |---|---|---|---|
 | §7.1 | [assemble.py](assemble.py) | `f`, the full component | `python3 -BS -m walkthroughs component` |
 | §7.1 | [closure.py](closure.py) | `r`, witness or reconstruction row | `python3 -BS -m walkthroughs.closure` |
+| §7.1 | [core_actions.py](core_actions.py) | `z`, the three up-quark entries | `python3 -BS -m walkthroughs.core_actions` |
 | §7.1 | [transport.py](transport.py) | `r`, both transport checks | `python3 -BS -m walkthroughs transport` |
 | §7.3 | [inference.py](inference.py) | `out`, the sample evidence | `python3 -BS -m walkthroughs inference` |
 | §7.4 | [rates.py](rates.py) | `r`, feasibility at each trial rate | `python3 -BS -m walkthroughs.rates` |

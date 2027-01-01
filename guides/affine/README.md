@@ -1,6 +1,6 @@
 # 6 · Verify a common recovery rule or find conflicting inputs
 
-[Guide index](../README.md) · [§6.4, Theorems 12 and 17](../paper/README.md) · [Next → Recoil](../recoil/README.md)
+[Guide index](../README.md) · [§6.4, Theorems 15 and 21](../paper/README.md) · [Next → Recoil](../recoil/README.md)
 
 ```sh
 python3 -BS -m walkthroughs affine
@@ -14,7 +14,7 @@ At one resolved radius and fixed scale convention, the manuscript uses three DY 
 
 $$a(y)=\log_4\frac{Y_{01} Z_0}{Y_{00} Z_1}=K-C(d),\qquad C(d)=\log_4(L_1/L_0).$$
 
-For strictly positive F, U and S, Theorem 12 gives the open interval from $a(y)$ to $a(y)+\log_4(13/9)$. The positive reconstruction in the paper is essential here. The solver has no inequality engine.
+For strictly positive F, U and S, Theorem 15 gives the open interval from $a(y)$ to $a(y)+\log_4(13/9)$. The positive reconstruction in the paper is essential here. The solver has no inequality engine.
 
 In [affine.json](../../examples/affine.json), each model fixes the pion ratio through $C(d)=c$. The observation rows are base-four logs of $Y_{00},Y_{01},Y_{11},Z_0,Z_1$ in that order. The columns are the two log proton multipliers, K, the log of $L_0$ and a free splitting coordinate. The last coordinate does not enter these rows. Each model has exactly one offset c in the fifth observation. This c is different from the optional scalar **target offset** `Affine.c`, which defaults to zero.
 

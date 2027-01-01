@@ -11,7 +11,7 @@ Use each command from the root. The result is JSON on standard output. Exact rat
 | `python3 -BS -m coretmd charts` | [Two scales](../coretmd/study.py) | [charts](../expected/charts.json) · `counts` and `witness` |
 | `python3 -BS -m coretmd scheme examples/scheme.json` | [Moment domain](scheme.json) | [scheme](../expected/scheme.json) · `reset` and `stale_coefficient` |
 | `python3 -BS -m coretmd sharing examples/sharing.json` | [Two flavors](sharing.json) | [sharing](../expected/sharing.json) · `minimum_error` and `obstruction` |
-| `python3 -BS -m coretmd profile` | [Published parameters and Eq. (27)](../coretmd/profiles.py) | [profile](../expected/profile.json) · `minimax` |
+| `python3 -BS -m coretmd profile` | [Published parameters and Eq. (27)](../coretmd/profiles.py) | [profile](../expected/profile.json) · `free_normalization` → `lower_bound` and `fixed_shape_error` |
 | `python3 -BS -m coretmd pions examples/pions.json` | [Pion nodes](pions.json) | [pions](../expected/pions.json) · `negative_from_pair` |
 | `python3 -BS -m coretmd spin examples/spin.json` | [Spin coefficients](spin.json) | [spin](../expected/spin.json) · `solutions` and `both` |
 | `python3 -BS -m coretmd study examples/partners.json` | [Partner assignments](partners.json) | [study](../expected/study.json) · `original` and `augmented` |

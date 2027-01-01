@@ -13,7 +13,7 @@ python3 -BS tools/run.py structure
 
 ## Independent tables
 
-At a fixed radius and flavor, Theorem 2 preserves the independent unpolarized pairings with fixed nonzero weights by reciprocal changes. Under the diagram's assumptions the four factors transform as follows.
+At a fixed radius and flavor, Theorem 5 preserves the independent unpolarized pairings with fixed nonzero weights by reciprocal changes. Under the diagram's assumptions the four factors transform as follows.
 
 | Factor | Distribution q | Distribution antiquark | Fragmentation q | Fragmentation antiquark |
 |---|---:|---:|---:|---:|
@@ -25,7 +25,7 @@ The multiplier is nonzero and shared across fractions and the relevant tags. Bot
 
 ## Balance and ordered products
 
-A balanced evaluation identifies the two ways to pass an allowed action across a paired input. Proposition 4 makes a calculation that respects those identifications factor through the quotient. In the independent **positive ordered** graph one can compute the missing product by cancellation. With unit coefficients,
+A balanced evaluation identifies the two ways to pass an allowed action across a paired input. Proposition 7 makes a calculation that respects those identifications factor through the quotient. In the independent **positive ordered** graph one can compute the missing product by cancellation. With unit coefficients,
 
 $$D_{\bar q}D_q=\frac{(F_qD_q)(F_{\bar q}D_{\bar q})}{F_qF_{\bar q}}=\frac{6\times35}{10}=21.$$
 
@@ -33,9 +33,9 @@ $$D_{\bar q}D_q=\frac{(F_qD_q)(F_{\bar q}D_{\bar q})}{F_qF_{\bar q}}=\frac{6\tim
 
 ## Two blocks and complete sums
 
-Theorem 5 drops the separate species projections. Write the sums as $Y=F^{\mathsf T}VF$ and $S=F^{\mathsf T}WD$. With independent unrestricted real blocks and fixed output coordinates, the symmetry is now $F\mapsto MF$, $D\mapsto W^{-1}M^{-\mathsf T}WD$ with $M^{\mathsf T}VM=V$. A species interchange can become allowed. The independent-table screen does not implement this broader classification.
+Theorem 8 drops the separate species projections. Write the sums as $Y=F^{\mathsf T}VF$ and $S=F^{\mathsf T}WD$. With independent unrestricted real blocks and fixed output coordinates, the symmetry is now $F\mapsto MF$, $D\mapsto W^{-1}M^{-\mathsf T}WD$ with $M^{\mathsf T}VM=V$. A species interchange can become allowed. The independent-table screen does not implement this broader classification.
 
-For the aligned annihilation weights $C=\lambda W^{\mathsf T}V^{-1}W$, Theorem 6 requires full **species** rank of Y for recovery of the whole annihilation matrix. Solve $YX=S$ and compute $A=\lambda S^{\mathsf T}X$. In the [summed calculation](../../calculations/structure.json) the third row of Y is the sum of the first two. The first two rows are independent, so this singular 3 × 3 matrix has rank two, enough for the two species. [summed_channels](../../calculations/structure.py) obtains A with rows (6,8) and (8,8) and checks it against direct evaluation.
+For the aligned annihilation weights $C=\lambda W^{\mathsf T}V^{-1}W$, Theorem 9 requires full **species** rank of Y for recovery of the whole annihilation matrix. Solve $YX=S$ and compute $Y_{\rm ann}=\lambda S^{\mathsf T}X$. In the [summed calculation](../../calculations/structure.json) the third row of Y is the sum of the first two. The first two rows are independent, so this singular 3 × 3 matrix has rank two, enough for the two species. [summed_channels](../../calculations/structure.py) obtains $Y_{\rm ann}$ with rows (6,8) and (8,8) and checks it against direct evaluation.
 
 The hypotheses concern complete matrix entries at one resolved radius. A few binned cross sections need a separate analysis.
 

@@ -1,6 +1,6 @@
 # 5 · Distinguish identification from selection
 
-[Guide index](../README.md) · [Theorem 10, Proposition 11 and Table 3](../paper/README.md) · [Next → Affine certificates](../affine/README.md)
+[Guide index](../README.md) · [Theorem 13, Proposition 14 and Table 3](../paper/README.md) · [Next → Affine certificates](../affine/README.md)
 
 ```sh
 python3 -BS -m walkthroughs inference

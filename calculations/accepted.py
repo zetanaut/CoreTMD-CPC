@@ -5,7 +5,7 @@ The path is a separate family of profiles with a fixed list of normalizations.
 """
 import json
 from fractions import Fraction as F
-from math import isqrt, sqrt
+from math import erfc, isqrt, sqrt
 from coretmd import Case, Family, Region, Scope, compare
 from coretmd import recoil as model
 from stress import normalized
@@ -138,7 +138,19 @@ def interval_test(subdivisions, budget=4):
     gap = abs(target(0)-target(trial))
     check(dist > 0 and score(response(trial)) <= baseline+budget, "nearby response")
     check(bound["lower_bound"] == (gap-dist/100)/2 > F(16, 1000), "slope comparison")
-    return dict(unconditional=unconditional, nearby=[float(dist), float(gap), float(bound["lower_bound"])],
+    # Equal covariance and two Gaussian means. Use the unrounded distance
+    # for the overlap integral, independently of the slope calculation.
+    def gaussian_pair(t):
+        d2 = sum(((v-w)/e)**2 for v, w, (_, e) in zip(y0, response(t), data))
+        check(d2 == (t*(1-t))**2 * quadratic, "whitened distance identity")
+        d = sqrt(float(d2))
+        delta_r = float(abs(target(0)-target(t)))
+        overlap = erfc(d / sqrt(8))
+        return dict(t=float(t), distance=d, gap_R=delta_r, overlap=overlap,
+                    lower_bound_R=delta_r*overlap/2)
+
+    gaussian = dict(nearby=gaussian_pair(trial), endpoints=gaussian_pair(F(1)))
+    return dict(gaussian=gaussian, unconditional=unconditional, nearby=[float(dist), float(gap), float(bound["lower_bound"])],
                 subdivisions=subdivisions, budget=budget, base=float(baseline),
                 singular_at_cut=sqrt(float(min_sq)), branch_gap=float(min_gap),
                 linear=float(linear), quadratic=float(quadratic),

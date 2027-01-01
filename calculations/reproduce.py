@@ -10,8 +10,8 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-CODE = "CoreTMD-0.4.0"
-CODE_HASH = "d7f90e7e987057c690b110a87d037f2a82da1d13c9794fc6575bb234d748f368"
+CODE = "CoreTMD-0.4.1"
+CODE_HASH = "e5de9f865e0f58bf55e116a0315b661b332d9af5c508fadc6293b9c9220abc84"
 
 
 def check(condition, what):
@@ -43,6 +43,26 @@ def verify_region(out):
         for key in ("subdivisions", "budget", "hundredth_grid"):
             check(item[key] == saved[key], key)
         compare_numbers(item['unconditional'], saved['unconditional'])
+        compare_numbers(item["gaussian"], saved["gaussian"])
+        for label, t in (("nearby", .99), ("endpoints", 1.0)):
+            row = item["gaussian"][label]
+            d = t*(1-t)*math.sqrt(item["quadratic"])
+            a, b, c = item["controls"]
+            if label == "nearby":
+                gap = item["nearby"][1]
+            else:
+                gap = abs(a-c)
+            risk = gap * (1-math.erf(d/math.sqrt(8))) / 2
+            check(row["t"] == t and math.isclose(row["distance"], d, abs_tol=1e-14)
+                  and math.isclose(row["lower_bound_R"], risk, abs_tol=1e-14),
+                  "Gaussian two-point bound")
+            if item["subdivisions"] == 40:
+                down = math.floor(10000*risk)/10000
+                check(down == (.0148 if label == "nearby" else .0192),
+                      "Section 7.3 reported lower bound")
+                print(f"Section 7.3, Gaussian R(1), t=0 vs {t:g}: d={d:.8f}, "
+                      f"gap={gap:.8f}, lower bound={risk:.8f} ({down:.4f} rounded down)",
+                      flush=True)
         check(len(item["nearby"]) == 3, "nearby spectra")
         for x, y in zip(item["nearby"], saved["nearby"]):
             check(math.isclose(x, y, rel_tol=1e-8, abs_tol=1e-11), "nearby spectra")
@@ -102,7 +122,11 @@ def report_profiles(run, src):
     print(f"  joint contrast SD {k['joint_sd']:.4f}, independent SD {k['independent_sd']:.4f}")
     for name in ("assemble", "closure", "transport", "inference", "rates"):
         run(str(src / "walkthroughs" / (name+".py")))
-    print("Parameter comparisons and five Python listings passed.", flush=True)
+    signs = run(str(src / "walkthroughs" / "core_actions.py")).decode("ascii").split()
+    check(signs == "64 8 16 2 4 8".split(), "Component sign counts")
+    print("Sign actions: whole, up, fixing first radius:", *signs[:3])
+    print("Actions visible with one, two and three occupied radii:", *signs[3:])
+    print("Parameter comparisons and six Python listings passed.", flush=True)
 
 
 def main():

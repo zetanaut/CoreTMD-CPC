@@ -1,4 +1,4 @@
-"""Rebuild the eleven vector figures and four inline diagrams using the article's drawing sources."""
+"""Rebuild the eleven vector figures and six inline diagrams using the article's drawing sources."""
 from argparse import ArgumentParser
 from pathlib import Path
 import shutil
@@ -8,7 +8,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 NAMES = ("limits", "assignment", "multiplicity", "transport", "fit-transport",
          "scheme-test", "agreement", "kernel", "profiles", "plot", "partners",
-         "operator-squares", "naturality", "projections", "resolution")
+         "operator-squares", "operator-image", "operator-evaluation", "naturality", "projections", "resolution")
 
 
 def body(stem, plots):

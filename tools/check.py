@@ -13,11 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SUP = ROOT / "supplements"
 CALC = ROOT / "calculations"
 S2 = "CoreTMD_CPC_Reproduction.zip"
-CODE = "CoreTMD-0.4.0.zip"
-PACKAGE_SHA256 = "d7f90e7e987057c690b110a87d037f2a82da1d13c9794fc6575bb234d748f368"
+CODE = "CoreTMD-0.4.1.zip"
+PACKAGE_SHA256 = "e5de9f865e0f58bf55e116a0315b661b332d9af5c508fadc6293b9c9220abc84"
 MANIFEST = "supplements-sha256.txt"
 PAYLOAD = {S2, "recoil_checks.pdf", "recoil_checks.tex", "SUPPLEMENTS.md"}
-LISTINGS = ("assemble", "closure", "transport", "inference", "rates")
+LISTINGS = ("assemble", "closure", "core_actions", "transport", "inference", "rates")
 
 
 def require(ok, detail):
@@ -70,7 +70,7 @@ def verify_sources():
             require(path.name in files, f"Unarchived calculation: {path}")
     for name in LISTINGS:
         require(f"walkthroughs/{name}.py" in code, f"Missing listing: {name}")
-    print(f"S1, {len(files)} S2 files, {len(code)} package files and five listings match.", flush=True)
+    print(f"S1, {len(files)} S2 files, {len(code)} package files and six listings match.", flush=True)
 
 
 def verify_links():
@@ -104,6 +104,7 @@ def main():
     run("-m", "unittest", "discover", "-s", "tests")
     run("-m", "unittest", "walkthroughs.test_replicas")
     run("-m", "walkthroughs.closure")
+    run("-m", "walkthroughs.core_actions")
     run("-m", "walkthroughs.rates")
     run("origins/bins.py")
     run("-m", "walkthroughs")

@@ -1,4 +1,4 @@
-"""Reproduce the structural examples with Python 3.9+ and CoreTMD 0.4.0.
+"""Reproduce the structural examples with Python 3.9+ and CoreTMD 0.4.1.
 
 All finite counts refer to the explicitly named grids. Floating-point
 sensitivity and evolution are reported separately. The article proves the universal claims.
