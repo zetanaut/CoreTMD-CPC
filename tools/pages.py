@@ -91,7 +91,8 @@ appears to favor separate profiles.</p>
 <a href="s2.html#regularity">recompute the scores</a> and
 <a href="s2.html#diagnostics">inspect the fitted profiles</a>.</p></div></section>
 <section class="lookup" id="files"><div><div class="eyebrow">CoreTMD {VERSION}</div>
-<h2>Downloads</h2><p>The S2 archive includes both S1 files. Download the PDF on its own if you just want to read the derivations.</p></div>
+<h2>Downloads</h2><p>The S2 archive includes both S1 files. Download the PDF on its own if you just want to read the derivations.</p>
+<p><a href="https://doi.org/10.5281/zenodo.25856434">Cite CoreTMD on Zenodo</a> or download the complete software with its tutorials from the same record.</p></div>
 <ul class="downloads">{rows}</ul></section>""")
 
 

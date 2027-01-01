@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 CODE = "CoreTMD-0.4.1"
-CODE_HASH = "e5de9f865e0f58bf55e116a0315b661b332d9af5c508fadc6293b9c9220abc84"
+CODE_HASH = "8550cb3ddc78f5d2c28d6c51ff939233e7cd2dd0c005d683e3186887de23aedc"
 
 
 def check(condition, what):

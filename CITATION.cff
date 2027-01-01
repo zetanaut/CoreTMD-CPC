@@ -3,9 +3,13 @@ message: "Cite the version used and the input sources documented in DATA.md."
 title: "CoreTMD. Finite tests of component transport and reuse"
 type: software
 version: "0.4.1"
+date-released: "2026-12-31"
+doi: "10.5281/zenodo.25856434"
+license: MIT
 authors:
   - family-names: Keller
     given-names: Dustin
+    affiliation: University of Virginia
 abstract: "CoreTMD compares fits of transverse-momentum-dependent distributions and fragmentation functions. It checks changes of convention, tests whether predictions determine a quantity of interest and solves affine comparisons exactly. Examples cover flavor sharing, joint evolution inputs, pion spin asymmetries and E605 dilepton production."
 repository-code: "https://github.com/zetanaut/CoreTMD-CPC"
 url: "https://zetanaut.github.io/CoreTMD-CPC/"

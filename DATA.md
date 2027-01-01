@@ -1,5 +1,7 @@
 # Numerical inputs and sources
 
+The MIT license covers the original CoreTMD software. The experimental data and external fit inputs retain their own terms. Please cite the original analyses below when using their results.
+
 ## Published parameter comparisons
 
 The [ART23 analysis](https://doi.org/10.1007/JHEP05(2024)036) by Moos, Scimemi, Vladimirov and Zurita supplies the residual and evolution formulas. The two sources are [ART23_MSHT20.rep and ART23_NNPDF.rep](https://github.com/VladimirovAlexey/artemide-public/tree/3dabbdeaae2904e390861ffb3e312152cda4012e/Models/ART23/Replica-files). Field numbers below start at one. Row 0 is the mean parameter vector. Use members 1–1000 and 1–300 respectively for sample statistics.

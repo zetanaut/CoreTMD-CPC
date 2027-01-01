@@ -10,6 +10,12 @@ requires-python = ">=3.9"
 authors = [{name = "Dustin Keller"}]
 readme = "README.md"
 dependencies = []
+license = {file = "LICENSE"}
+
+[project.urls]
+Repository = "https://github.com/zetanaut/CoreTMD-CPC"
+Documentation = "https://zetanaut.github.io/CoreTMD-CPC/"
+Archive = "https://doi.org/10.5281/zenodo.25856434"
 
 [tool.setuptools]
 packages = ["coretmd"]

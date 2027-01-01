@@ -42,4 +42,8 @@ python3 -BS tools/check.py --full
 
 This runs the tests and examples and recomputes the reported comparisons from the supplied inputs. [Repeating the fits](origins/README.md) is optional.
 
-For citations, see [CoreTMD](CITATION.cff) and the [sources of the experimental data](DATA.md).
+## Citation and license
+
+Dustin Keller (2026). *CoreTMD. Finite tests of component transport and reuse* (version 0.4.1). Zenodo. [doi.org/10.5281/zenodo.25856434](https://doi.org/10.5281/zenodo.25856434)
+
+The original software is available under the [MIT License](LICENSE). If you use a worked example, please also cite its [experimental data and fit inputs](DATA.md). Those inputs retain their own terms.
