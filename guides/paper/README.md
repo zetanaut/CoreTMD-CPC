@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Walkthroughs](../README.md) · [S1 and S2](../../supplements/README.md) · [Mathematical tools](../../coretmd/README.md)
 
-Use the links below to inspect the inputs and calculations for each result. The general proofs are in the paper. To run the six Python listings from Section 7, see the [worked examples](../../walkthroughs/README.md).
+Use the links below to inspect the inputs and calculations for each result. For the mathematical statements see the [guide to the Lean proofs](../../lean/TypedCore/CPC/README.md), including what remains external for the recoil and affine calculations. To run the six Python listings from Section 7, see the [worked examples](../../walkthroughs/README.md).
 
 ## From statements to computations
 

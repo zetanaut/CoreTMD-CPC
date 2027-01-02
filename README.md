@@ -32,6 +32,10 @@ python3 -BS -m coretmd profile
 
 [Follow the calculation](guides/profiles/README.md) to compare a mean parameter vector with individual fit members and to distinguish a constraint on the shape from information in the data. The inputs are included. No fit or network access is required.
 
+## Check a proof
+
+The [Lean project](lean/README.md) includes a [guide to the 22 mathematical results](lean/TypedCore/CPC/README.md). Start with the kernel interval or inspect the checks on the affine and recoil calculations. The guide identifies the physical assumptions and the inputs supplied by Python. Lean is optional for running CoreTMD. These proofs were added after the archived Python release 0.4.1.
+
 ## Reproduce the paper
 
 The [supplements](supplements/README.md) cover the E605 derivations and the numerical calculations. Open `supplements/index.html` in a browser after downloading the repository. For a specific result, [find the corresponding theorem, table or figure](guides/paper/README.md).

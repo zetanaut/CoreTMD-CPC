@@ -75,7 +75,7 @@ def verify_sources():
 
 def verify_links():
     for doc in ROOT.rglob("*.md"):
-        if set(doc.relative_to(ROOT).parts).intersection({".git", ".venv", "build", "dist"}):
+        if set(doc.relative_to(ROOT).parts).intersection({".git", ".venv", ".lake", "build", "dist"}):
             continue
         for link in re.findall(r"\]\(([^ )]+)\)", doc.read_text(encoding="utf-8")):
             if "://" in link or link.startswith("mailto:"):
