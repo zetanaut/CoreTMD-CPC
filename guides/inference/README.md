@@ -11,7 +11,7 @@ python3 -BS -m coretmd study examples/partners.json
 
 ## One prediction, two targets
 
-In the [third listing](../../walkthroughs/inference.py) the two assignments give the same pair yield B = 27.7 and negative-pion targets N = 20.2 and 21.8. A rule using only B must assign one answer. The best midpoint for these two values is 21. At least one error is at least 0.8.
+In the [inference example](../../walkthroughs/inference.py) the two assignments give the same pair yield B = 27.7 and negative-pion targets N = 20.2 and 21.8. A rule using only B must assign one answer. The best midpoint for these two values is 21. At least one error is at least 0.8.
 
 Inspect `out["pair"]` for the witnesses. The sample returns `lower_bound = 4/5` and `minimum_error = None`. If the two rows define the entire problem, the same number becomes the exact minimax error. Adding a family name to the observation would instead give the estimator extra information.
 

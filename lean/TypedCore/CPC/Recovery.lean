@@ -87,6 +87,31 @@ theorem transport_constraints (T : A → B) (o : A → C) (j : A → D)
   rw [image_image]
   exact image_congr fun a ha => Prod.ext (ho a ha) (hj a ha)
 
+universe u v
+
+/-- A calculation built from corresponding input readings and operations.
+Every branch reads the same assignment. The local square is required only
+on the input tuples reached from the specified set of assignments. -/
+inductive Calculation (T : A → B) (s : Set A) :
+    {U : Type u} → {V : Type v} → (A → U) → (B → V) → (U → V) → Prop where
+  | input {U V} {f : A → U} {g : B → V} {v : U → V}
+      (h : ∀ x ∈ s, g (T x) = v (f x)) : Calculation T s f g v
+  | applyOp {n : ℕ} {U : Fin n → Type u} {V : Fin n → Type v} {R : Type u} {S : Type v}
+      {f : ∀ i, A → U i} {g : ∀ i, B → V i} {v : ∀ i, U i → V i}
+      (inputs : ∀ i, Calculation T s (f i) (g i) (v i))
+      (m : (∀ i, U i) → R) (m' : (∀ i, V i) → S) (w : R → S)
+      (square : ∀ x ∈ s, m' (fun i => v i (f i x)) = w (m (fun i => f i x))) :
+      Calculation T s (fun x => m (fun i => f i x)) (fun y => m' (fun i => g i y)) w
+
+/-- Theorem 12. Induction propagates the operation squares to the output. -/
+theorem Calculation.commutes {T : A → B} {s : Set A} {f : A → C} {g : B → D} {v : C → D}
+    (tree : Calculation T s f g v) : ∀ x ∈ s, g (T x) = v (f x) := by
+  induction tree with
+  | input h => exact h
+  | applyOp inputs m m' w square ih =>
+    intro x hx
+    exact (congrArg m' (funext fun i => ih i x hx)).trans (square x hx)
+
 /-- Theorem 12, joint graph transport and its separating converse. -/
 theorem graph_transport (T : A → B) (o : A → C) (j : A → D)
     (o' : B → C) (j' : B → E) (V : D ≃ E) (s : Set A) (t : Set B)
@@ -105,6 +130,15 @@ theorem graph_transport (T : A → B) (o : A → C) (j : A → D)
   · intro y hy
     obtain ⟨x,hx,e⟩ := eq.symm.subset (mem_image_of_mem _ hy)
     exact sep (Or.inr hx) (Or.inl hy) e ▸ hx
+
+/-- The graph equivalence for two compositional calculations. -/
+theorem calculation_graph (T : A → B) (o : A → C) (j : A → D)
+    (o' : B → C) (j' : B → E) (V : D ≃ E) (s : Set A) (t : Set B)
+    (obs : Calculation T s o o' id) (target : Calculation T s j j' V) :
+    let pair := fun b => (o' b,j' b)
+    let G := pair '' t = (fun a => (o a,V (j a))) '' s
+    (T '' s = t → G) ∧ (InjOn pair (t ∪ T '' s) → G → T '' s = t) :=
+  graph_transport T o j o' j' V s t obs.commutes target.commutes
 
 theorem transported_rule {o : A → C} {o' : B → C} {j : A → D} {j' : B → E}
     (T : A → B) (ht : Surjective T) (V : D ≃ E)

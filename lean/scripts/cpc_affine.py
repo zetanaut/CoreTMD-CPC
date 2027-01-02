@@ -1,6 +1,6 @@
 """Turn exact solver outputs into Lean identities over the reals.
 
-With no JSON argument, check the two trial rates and the affine example.
+With no JSON argument, check the trial rates, two branch tests and the affine example.
 An optional input file uses the same left/right schema as examples/affine.json.
 """
 import argparse
@@ -99,6 +99,14 @@ namespace TypedCore.CPC.Examples
         for a in (1,2):
             point = Affine(((),(),()), (1,Fraction(2,a),Fraction(8,a*a)), ())
             emit(f'rate{a}',plan,point,solve_mixed)
+        # Both targets equal 2y+1, despite different coordinates and offsets.
+        left = Affine(((1,0),), (1,), (2,0), 3)
+        right = Affine(((2,),), (0,), (4,), 1)
+        emit('common_row',left,right,solve_mixed)
+        # The target difference is zero at the solver's origin. An invisible
+        # second coordinate supplies the counterexample to agreement.
+        free = Affine(left.B, left.b, (2,1), left.c)
+        emit('free_direction',free,right,solve_mixed)
     data = json.loads((args.json_file or args.checkout / 'examples/affine.json').read_text())
     emit('comparison',Affine(**data['left']),Affine(**data['right']),solve_mixed)
     print('end TypedCore.CPC.Examples')

@@ -146,5 +146,28 @@ theorem same_ledger [Nontrivial V] {ι R : Type*} [Finite ι]
   intro sat
   obtain ⟨c,d,h,_,gap⟩ := unbounded_gap o sat a B
   exact ⟨c,d,h,congrArg report h,gap⟩
+/-- Theorem 22. Simultaneous full images, singleton target slices and
+arbitrary separation at equal reports. The catalogue need only be finite. -/
+theorem translated_recoveries [Nontrivial V] [Nonempty A] {ι R : Type*} [Finite ι]
+    (constant : ∀ x y, o x = o y → J x - C x = J y - C y)
+    (full : ∀ x c, ∃ t, o t = o x ∧ C t = c)
+    (catalogue : ι → Set A) (report : Set ι → R) :
+    let sat := fun c => {i | {x | C x = c} ⊆ catalogue i}
+    (range o).Nonempty ∧ (∀ c, o '' {x | C x = c} = range o) ∧
+    ∃ a : range o → V,
+      (∀ c (y : range o), {v | ∃ t, o t = y.val ∧ C t = c ∧ J t = v} = {a y + c}) ∧
+      ∀ B : ℝ, ∃ c d, sat c = sat d ∧ report (sat c) = report (sat d) ∧
+        ∀ y, B < ‖(a y + c) - (a y + d)‖ := by
+  intro sat
+  obtain ⟨a,ha⟩ := translated o J C constant full
+  refine ⟨range_nonempty _,?_,a,?_,fun B => same_ledger o C catalogue report a B⟩
+  · intro c
+    refine Subset.antisymm (image_subset_range _ _) ?_
+    rintro _ ⟨x,rfl⟩
+    obtain ⟨t,e,h⟩ := full x c
+    exact ⟨t,h,e⟩
+  · rintro c ⟨_,x,rfl⟩
+    exact ha c x
+
 end Shift
 end TypedCore.CPC

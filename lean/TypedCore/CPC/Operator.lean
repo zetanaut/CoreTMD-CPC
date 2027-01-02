@@ -63,6 +63,29 @@ def Acts (ρ : LinearMap.range q →ₗ[ℝ] LinearMap.range p)
 variable (one : ∀ X x, pb (𝟙 X) x = x)
   (comp : ∀ {X Y Z} (a : X ⟶ Y) (b : Y ⟶ Z) x, pb (a ≫ b) x = pb a (pb b x))
 
+/- The comparison between two image factorizations commutes with
+restriction on every element, including those with several lifts. -/
+include comp in
+theorem image_natural {E : C → Type u} (res : ∀ {X Y : C}, (X ⟶ Y) → E Y → E X)
+    (e : ∀ X : C, (X ⟶ P) → E X) (onto : ∀ X, Surjective (e X))
+    (inc : ∀ X, E X → (T →ₗ[ℝ] I X)) (inj : ∀ X, Injective (inc X))
+    (fac : ∀ X f, inc X (e X f) = pull @pb p f)
+    (nat : ∀ {X Y} (a : X ⟶ Y) (f : Y ⟶ P), res a (e Y f) = e X (a ≫ f)) :
+    ∃! v : ∀ X, E X ≃ K @pb p X,
+      (∀ X f, v X (e X f) = gen @pb p f) ∧
+      (∀ X y, (v X y).val = inc X y) ∧
+      ∀ X Y (a : X ⟶ Y) y, (v X (res a y)).val = (pb a).comp (v Y y).val := by
+  have h (X : C) := image_unique (fun f : X ⟶ P => pull @pb p f)
+    (e X) (onto X) (inc X) (inj X) (fac X)
+  choose v hv using fun X => (h X).exists
+  refine ⟨v,⟨fun X => (hv X).1,fun X => (hv X).2,?_⟩,?_⟩
+  · intro X Y a y
+    obtain ⟨f,rfl⟩ := onto Y y
+    rw [nat,(hv X).1,(hv Y).1]
+    exact LinearMap.ext fun t => comp a f (p t)
+  · rintro w ⟨hw,hi,_⟩
+    exact funext fun X => (h X).unique ⟨hw X,hi X⟩ (hv X)
+
 include one in
 theorem classify (star : C) (i : ℝ →ₗ[ℝ] I star) (hi : Injective i)
     (probes : ∀ l : Module.Dual ℝ (I P), ∃ a : star ⟶ P, ∀ x, pb a x = i (l x))
@@ -188,6 +211,35 @@ theorem compose {W : Type u} [AddCommGroup W] [Module ℝ W] (r : W →ₗ[ℝ] 
   obtain ⟨g,hg⟩ := hr
   obtain ⟨h,hh⟩ := hs
   exact ⟨g ≫ h,fun v => by rw [LinearMap.comp_apply,hg,hh,comp]⟩
+
+/- Composition of the natural actions corresponds to composition of
+the realized restrictions in the opposite order. -/
+include comp in
+theorem compose_actions {W : Type u} [AddCommGroup W] [Module ℝ W] (r : W →ₗ[ℝ] I R)
+    (ρ : LinearMap.range q →ₗ[ℝ] LinearMap.range p)
+    (σ : LinearMap.range r →ₗ[ℝ] LinearMap.range q)
+    (hr : Realized @pb p q ρ) (hs : Realized @pb q r σ)
+    (F : ∀ X, K @pb p X → K @pb q X) (G : ∀ X, K @pb q X → K @pb r X)
+    (hf : Acts @pb p q ρ F) (hg : Acts @pb q r σ G) :
+    Realized @pb p r (ρ.comp σ) ∧ Natural @pb p r (fun X => G X ∘ F X) ∧
+    Acts @pb p r (ρ.comp σ) (fun X => G X ∘ F X) := by
+  refine ⟨compose @pb p q @comp r ρ σ hr hs,?_⟩
+  obtain ⟨g,h⟩ := hr
+  have act : Acts @pb p r (ρ.comp σ) (fun X => G X ∘ F X) := by
+    intro X f w
+    have e : F X (gen @pb p f) = gen @pb q (f ≫ g) := by
+      apply Subtype.ext
+      apply LinearMap.ext
+      intro u
+      rw [hf,h]
+      exact (comp f g (q u)).symm
+    simp only [comp_apply,e,LinearMap.comp_apply,h]
+    exact (hg X (f ≫ g) w).trans (comp f g _)
+  refine ⟨?_,act⟩
+  intro X Y a f
+  apply LinearMap.ext
+  intro w
+  rw [act,LinearMap.comp_apply (pb a),act,comp]
 
 /-- The natural Yoneda action, including recognition of inverses. -/
 theorem yoneda (F : ∀ X : C, (X ⟶ P) → (X ⟶ P)) :

@@ -36,6 +36,8 @@ cmp .lake/minors.lean TypedCore/CPC/Grids.lean
 lake env lean .lake/minors.lean
 ```
 
+The affine examples cover an empty intersection, a constant target, a shared rule $2y+1$, a difference along a free direction and a difference already present at the chosen solution. In the free-direction example the targets agree at the particular solution returned by the solver. The second input can vary without changing the prediction, so agreement there gives the wrong answer for the family.
+
 For another pair of affine models, pass a JSON file as the second argument to `cpc_affine.py`. For example,
 
 ```sh

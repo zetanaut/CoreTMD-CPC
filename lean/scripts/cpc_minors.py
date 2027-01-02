@@ -27,18 +27,57 @@ def inverse(matrix, p=101):
 def minor(model, n):
     u, matrices = model.plan(n)
     theta, _ = model._read("n1_weights.csv", model.WEIGHTS)
+    data = model._read("e605_bins.csv", model.BINS)
+
+    # Verify the finite inputs to Recoil.rank_seventeen before exporting
+    # the derivative. All checks after quadrature use exact fractions.
+    if len(u) != 7 or len(matrices) != 15 or not all(x > 0 for x in u):
+        raise ValueError("Expected seven positive area weights and fifteen bins")
+    pairs = set()
+    for m, j, _, _, sigma, scale in data:
+        if m != int(m) or m not in range(5) or j != int(j) or j not in range(15):
+            raise ValueError("Invalid mass or bin index")
+        # The two further factors in diagnostics.py are the profile norms.
+        # Both are checked strictly positive below.
+        if sigma <= 0 or Fraction(scale)*Fraction(theta[int(m)])/Fraction(sigma) <= 0:
+            raise ValueError("Undefined or nonpositive response weight")
+        pairs.add((int(m), int(j)))
+    if len(data) != 64 or len(pairs) != 64 or any((m, 0) not in pairs for m in range(5)):
+        raise ValueError("Expected 64 distinct rows with a shared first bin")
+    if {j for _, j in pairs} != set(range(15)):
+        raise ValueError("An unobserved bin would invalidate the rank test")
+    for matrix in matrices:
+        if (len(matrix) != 7 or any(len(row) != 7 for row in matrix)
+                or any(matrix[i][j] != matrix[j][i] for i in range(7) for j in range(7))):
+            raise ValueError("Expected symmetric seven-knot matrices")
+
     def normalized(weights):
         x = model.profile(weights, u)
         norm = sum(a*Fraction(b) for a, b in zip(x, u))
-        return [a/norm for a in x]
+        if len(x) != 7 or norm <= 0 or min(x) <= 0:
+            raise ValueError("Invalid profile")
+        y = [a/norm for a in x]
+        if sum(a*Fraction(b) for a, b in zip(y, u)) != 1:
+            raise ValueError("Normalization failed")
+        return y
     a, b = normalized(theta[5:30]), normalized(theta[30:])
+    if any(model._bilinear(matrices[0], x, y) <= 0 for x, y in ((a,a), (b,b), (a,b))):
+        raise ValueError("First-bin positivity failed")
+    basis = [[int(i == j) for j in range(7)] for i in range(7)]
     def mv(m, x):
         return [sum(w*v for w, v in zip(row, x)) for row in m]
     rows = []
     for m in matrices[:13]:
         row = mv(m, b) + mv(m, a)[:6]
         scale = lcm(*(x.denominator for x in row))
-        rows.append([int(x*scale) for x in row])
+        scaled = [int(x*scale) for x in row]
+        # Cross-check each column against C(e_i,b) or C(a,e_i), including
+        # the orientation of the second leg. Drop its last column.
+        direct = ([model._bilinear(m, e, b) for e in basis]
+                  + [model._bilinear(m, a, e) for e in basis[:6]])
+        if scaled != [x*scale for x in direct]:
+            raise ValueError("Scaled columns do not match the bilinear differential")
+        rows.append(scaled)
     return rows
 
 

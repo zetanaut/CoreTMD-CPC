@@ -16,6 +16,26 @@ def width := logb 4 (13/9)
 def attainable (z : Data) :=
   ∃ r s q x y : ℝ, 0 < r ∧ 0 < s ∧ 0 < q ∧ 0 < x ∧ 0 < y ∧ rows r s q x y = z
 
+/-- The positive prediction image. One lift suffices here. The fixed-ratio
+result below then supplies lifts at all compatible evolution factors. -/
+theorem image_iff (u v w z t : ℝ) :
+    attainable (u,v,w,z,t) ↔ 0 < u ∧ 0 < v ∧ 0 < w ∧ 0 < z ∧ 0 < t ∧ v^2 = u*w := by
+  constructor
+  · rintro ⟨r,s,q,x,y,hr,hs,hq,hx,hy,e⟩
+    simp only [rows,Prod.mk.injEq] at e
+    obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := e
+    refine ⟨by positivity,by positivity,by positivity,by positivity,by positivity,?_⟩
+    ring
+  · rintro ⟨hu,hv,hw,hz,ht,e⟩
+    have hr := Real.sqrt_pos_of_pos hu
+    have hs := Real.sqrt_pos_of_pos hw
+    have h : Real.sqrt u * Real.sqrt w = v := by
+      rw [← Real.sqrt_mul hu.le, ← e, Real.sqrt_sq hv.le]
+    refine ⟨Real.sqrt u,Real.sqrt w,1,z / Real.sqrt u,t / Real.sqrt w,hr,hs,
+      one_pos,div_pos hz hr,div_pos ht hs,?_⟩
+    simp [rows,Real.sq_sqrt hu.le,Real.sq_sqrt hw.le,h,
+      mul_div_cancel₀ _ hr.ne',mul_div_cancel₀ _ hs.ne']
+
 /-- Signed inputs always require positive contractions. The extra flag demands
 positive amplitudes as well. -/
 def fits (pos : Bool) (z : Data) (k c : ℝ) :=

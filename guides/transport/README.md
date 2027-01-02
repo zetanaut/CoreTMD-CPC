@@ -12,7 +12,7 @@ python3 -BS tools/run.py normalization
 
 ## Read the two checks
 
-The [second listing](../../walkthroughs/transport.py) sends (x,y) to (x+y,y). The original observable is x and the converted observable is the first coordinate minus the second. The corner (4,1) therefore moves to (5,1). On the supplied finite tables [audit](../../coretmd/transport.py) checks both round trips, both inclusions of the supports and the evaluations on the converted union.
+The [transport example](../../walkthroughs/transport.py) sends (x,y) to (x+y,y). The original observable is x and the converted observable is the first coordinate minus the second. The corner (4,1) therefore moves to (5,1). On the supplied finite tables [audit](../../coretmd/transport.py) checks both round trips, both inclusions of the supports and the evaluations on the converted union.
 
 | Example | `support` | `response` | Inspect in the [report](../../expected/scheme.json) |
 |---|---|---|---|

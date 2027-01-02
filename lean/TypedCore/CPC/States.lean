@@ -111,6 +111,29 @@ theorem evaluation_square {X Y Z P Q R : Type*}
   funext v
   obtain ⟨a,rfl⟩ := hit_onto _ v
   rw [hh,comp_apply,hb,hg,seq]
+/-- Proposition 4. The evaluation surjections commute with pullback
+of insertions and precomposition of the corresponding state actions. -/
+theorem epsilon_natural {X Y Z P Q R U V : Type*}
+    (x : X → P) (y : Y → Q) (z : Z → R) (b : X → Y)
+    (op : D → U) (op' : E → V) (pre : D → E) (pull : U → V)
+    (coh : ∀ d, op' (pre d) = pull (op d))
+    (g : D → Y → Z) (g' : E → X → Z) (seq : ∀ d a, g' (pre d) a = g d (b a))
+    (B : range x → range y) (G : D → range y → range z) (H : E → range x → range z)
+    (hb : ∀ a, B (hit x a) = hit y (b a)) (hg : ∀ d a, G d (hit y a) = hit z (g d a))
+    (hh : ∀ e a, H e (hit x a) = hit z (g' e a))
+    (ε : range op → range G) (ε' : range op' → range H)
+    (he : ∀ d, ε (hit op d) = hit G d) (he' : ∀ e, ε' (hit op' e) = hit H e) :
+    ∀ w : range op, ∃ h : pull w.val ∈ range op',
+      (ε' ⟨pull w.val,h⟩).val = (ε w).val ∘ B := by
+  intro w
+  obtain ⟨d,rfl⟩ := hit_onto op w
+  have mem : pull (hit op d).val ∈ range op' := ⟨pre d,coh d⟩
+  have e : (⟨_,mem⟩ : range op') = hit op' (pre d) := Subtype.ext (coh d).symm
+  refine ⟨mem,?_⟩
+  rw [e,he,he']
+  exact evaluation_square x y z b (g d) (g' (pre d)) (seq d)
+    B (G d) (H (pre d)) hb (hg d) (hh (pre d))
+
 end Evaluation
 
 universe u

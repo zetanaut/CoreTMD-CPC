@@ -42,6 +42,40 @@ theorem rate2_agree :
   · norm_num
   · norm_num
 
+/- common_row — agree -/
+theorem common_row_origin :
+    ((1 : ℝ) * (-1 : ℝ) + (-2 : ℝ) * (0 : ℝ)) = (-1 : ℝ) := by
+  norm_num
+
+theorem common_row_inverse (x0 x2 : ℝ) :
+    ((1 : ℝ) * ((1 : ℝ) * ((1 : ℝ) * x0 + (-2 : ℝ) * x2)) + (-2 : ℝ) * ((0 : ℝ))) = ((1 : ℝ) * x0 + (-2 : ℝ) * x2) := by
+  ring
+
+theorem common_row_agree (x0 x2 : ℝ) :
+    ((2 : ℝ) * ((1 : ℝ) * x0 + (-2 : ℝ) * x2)) = ((2 : ℝ) * x0 + (-4 : ℝ) * x2) ∧
+    ((2 : ℝ) * (-1 : ℝ)) + (2 : ℝ) = 0 ∧
+    (1 : ℝ) = (3 : ℝ) - ((2 : ℝ) * (1 : ℝ)) := by
+  refine ⟨?_,?_,?_⟩
+  · ring
+  · norm_num
+  · norm_num
+
+/- free_direction — disagree -/
+theorem free_direction_origin :
+    ((1 : ℝ) * (-1 : ℝ) + (-2 : ℝ) * (0 : ℝ)) = (-1 : ℝ) := by
+  norm_num
+
+theorem free_direction_inverse (x0 x2 : ℝ) :
+    ((1 : ℝ) * ((1 : ℝ) * ((1 : ℝ) * x0 + (-2 : ℝ) * x2)) + (-2 : ℝ) * ((0 : ℝ))) = ((1 : ℝ) * x0 + (-2 : ℝ) * x2) := by
+  ring
+
+theorem free_direction_disagree :
+    ((1 : ℝ) * (-1 : ℝ) + (-2 : ℝ) * (0 : ℝ)) = (-1 : ℝ) ∧
+    ((2 : ℝ) * (-1 : ℝ) + (1 : ℝ) * (1 : ℝ) + (-4 : ℝ) * (0 : ℝ)) + (2 : ℝ) ≠ 0 := by
+  refine ⟨?_,?_⟩
+  · norm_num
+  · norm_num
+
 /- comparison — disagree -/
 theorem comparison_origin :
     ((2 : ℝ) * (0 : ℝ) + (-2 : ℝ) * (0 : ℝ)) = (0 : ℝ) ∧

@@ -219,5 +219,70 @@ theorem flavor [Fintype ι] (a : ι → ℝ) (y : ι → V)
     intro i _
     simpa using ((((hasDerivAt_id' (0:ℝ)).const_mul (a i)).exp).smul_const (π (y i)))
   exact (der.eventually_ne (c := 0) h).mono fun t ht hsol => ht ((ker _).mpr hsol)
+/-- The fixed-energy test after division by the known nonzero factors.
+The pair set may contain arbitrary off-diagonal rows. Each diagonal
+is required. Both SIDIS and DY use the same proton multipliers. -/
+def preserves (pairs : ι → ι → Prop) (r A S g g' : ι → ℝ) (t : ℝ) : Prop :=
+  ∃ r' : ι → ℝ, (∀ i, 0 < r' i) ∧
+    (∀ i j, pairs i j →
+      (r' i * exp (A i * t)) * (r' j * exp (A j * t)) = r i * r j) ∧
+    ∀ i, r' i * exp (S i * t) * g' i = r i * g i
+
+theorem cancel_pairs (pairs : ι → ι → Prop) (diag : ∀ i, pairs i i)
+    (r A S g g' : ι → ℝ) (hr : ∀ i, 0 < r i) (t : ℝ) :
+    preserves pairs r A S g g' t ↔ g' = fun i => exp ((A i - S i)*t) * g i := by
+  have sidis (i : ι) (p : ℝ) (hp : 0 < p) (h : p * exp (A i*t) = r i) :
+      p * exp (S i*t) * g' i = r i * g i ↔ g' i = exp ((A i-S i)*t) * g i := by
+    rw [← h]
+    have e : exp (S i*t) * exp ((A i-S i)*t) = exp (A i*t) := by
+      rw [← exp_add]
+      ring_nf
+    rw [← e, ← mul_assoc p, mul_assoc (p * exp (S i*t)),
+      mul_right_inj' (mul_pos hp (exp_pos (S i*t))).ne']
+  constructor
+  · rintro ⟨r',pos,dy,eq⟩
+    funext i
+    have h := dy i i (diag i)
+    have he : r' i * exp (A i*t) = r i := by
+      nlinarith [mul_pos (pos i) (exp_pos (A i*t)),hr i]
+    exact (sidis i _ (pos i) he).mp (eq i)
+  · intro h
+    let r' := fun i => r i / exp (A i*t)
+    have pos (i) : 0 < r' i := div_pos (hr i) (exp_pos _)
+    have he (i) : r' i * exp (A i*t) = r i := div_mul_cancel₀ _ (exp_pos _).ne'
+    exact ⟨r',pos,fun i j _ => by rw [he,he],
+      fun i => (sidis i _ (pos i) (he i)).mpr (congrFun h i)⟩
+
+/-- Proposition 23 from the joint response equations. Only the kernel of
+the supplied projector is used. No independent shift is allowed per row. -/
+theorem flavor_responses [Fintype ι] (L' : X →ₗ[ℝ] (ι → ℝ))
+    (pairs : ι → ι → Prop) (diag : ∀ i, pairs i i)
+    (r A S : ι → ℝ) (hr : ∀ i, 0 < r i) (d : X)
+    {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] (π : (ι → ℝ) →ₗ[ℝ] W)
+    (ker : ∀ z, π z = 0 ↔ ∃ f, L' f = z) :
+    let ok := fun t => ∃ d', preserves pairs r A S (L' d) (L' d') t
+    ok 0 ∧ (∀ t, ok t ↔ π (fun i => exp ((A i - S i)*t) * L' d i) = 0) ∧
+    (Surjective L' → ∀ t, ok t) ∧
+    (π (fun i => (A i - S i) * L' d i) ≠ 0 → ∀ᶠ t in 𝓝[≠] (0:ℝ), ¬ok t) := by
+  classical
+  intro ok
+  let a := fun i => A i - S i
+  let y : ι → ι → ℝ := fun i => Pi.single i (L' d i)
+  have embed (c : ι → ℝ) : ∑ i, c i • y i = fun i => c i * L' d i := by
+    funext i
+    simp [Finset.sum_apply, y, Pi.single_apply]
+  have eq (t) : ok t ↔ ∃ f, L' f = fun i => exp (a i*t) * L' d i :=
+    exists_congr fun f => cancel_pairs pairs diag r A S (L' d) (L' f) hr t
+  refine ⟨(eq 0).mpr ⟨d,by simp⟩,fun t => (eq t).trans (ker _).symm,
+    fun h t => (eq t).mpr (h _),?_⟩
+  intro h
+  have ne : π (∑ i, a i • y i) ≠ 0 := by rw [embed]; exact h
+  apply ((flavor L' a y π ker).2.2 ne).mono
+  intro t ht hsol
+  apply ht
+  change ∃ f, L' f = ∑ i, exp (a i*t) • y i
+  rw [embed (fun i => exp (a i*t))]
+  exact (eq t).mp hsol
+
 end
 end TypedCore.CPC.Rates

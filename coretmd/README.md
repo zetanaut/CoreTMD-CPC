@@ -32,6 +32,6 @@ Start with the task, then open the source and its worked example. [Public import
 
 ## Reading a result
 
-A scope match is a declaration. A successful computation is conditional on those declarations. A sample can expose a bad conversion or conflicting target even when it cannot prove a universal statement. An analytic theorem may certify all inputs with specified properties. For example, the mixed affine solver verifies exact matrix identities on the stated vector spaces. The supplemental [affine pairing check](../calculations/pairing.py) invokes Theorem 5 under a different set of hypotheses.
+A scope match is a declaration. A successful computation is conditional on those declarations. A sample can expose a bad conversion or conflicting target even when it cannot prove a universal statement. An analytic theorem may certify all inputs with specified properties. For the mixed affine comparison, `solve_mixed` constructs a certificate. Call `result.verify(left, right)` on the returned `Mixed` object to check the exact identities. The [affine command](affine.py) runs both steps. The supplemental [affine pairing check](../calculations/pairing.py) invokes Theorem 5 under a different set of hypotheses.
 
 These are executable mathematical checks. No theorem prover is required to run this paper's software. The general QCD relations and theorems are justified in the article and its sources.
